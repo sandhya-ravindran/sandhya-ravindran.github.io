@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service-Assistent Live-Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE: ruhig, präzise, wie ein guter Uhren-Fachhändler.
+   IDEA: ein Service-Tresen – links das Gespräch, rechts das Werk dahinter (was die KI erkennt).
+   PICTURE: der laufende Chat mit Live-Protokoll, darunter Datenblatt und Retouren-Radar, die mitlaufen.
+   COLOUR and TYPE: Graphit, Weiß, ein Stahlblau; Instrument Serif für Titel, Manrope für Text.
+   LAYOUT: Chat + Protokoll oben, dann Produktdaten, dann Radar, dann Konzept. */
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#121417);--panel:light-dark(#ffffff,#1a1d21);--ink:light-dark(#1b1d21,#ecedef);--soft:light-dark(#545a63,#a9afb8);--line:light-dark(#e3e1dc,#2c3036);--acc:light-dark(#2f5d8a,#8db8e3);--accbg:light-dark(#e8eff6,#1d2a38);--ok:light-dark(#2d6a3e,#8fd1a1);--okbg:light-dark(#e6f2e9,#1b2b20);--warn:light-dark(#8a4b14,#f0b47a);--warnbg:light-dark(#f8ece0,#33261a);--dark:light-dark(#1b1d21,#0b0c0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:17px;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--soft)}.note{font-size:13px;color:var(--soft)}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--dark);color:#eef0f2}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.top p{margin:10px 0 0;color:#b9c0c8;max-width:640px}
+.badge{font-size:13px;background:#2a2f36;color:#dfe4ea;border-radius:20px;padding:6px 12px;display:inline-block}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{color:#eef0f2;text-decoration:none;border:1px solid #3a4048;border-radius:20px;padding:8px 14px;font-size:14px}
+.nav a:hover{background:#2a2f36}
+</style>
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>Schnell, erreichbar, kulant – auch bei Wachstum</h1>
+<p>Live-Demo eines KI-Service-Assistenten für Endkunden und Fachhändler, verbunden mit Produktdaten und einem Retouren-Radar. Probieren Sie es aus: Jede Aktion im Chat verändert die Kennzahlen weiter unten.</p>
+<nav class="nav"><a href="#assistent">Assistent</a><a href="#produktdaten">Produktdaten</a><a href="#radar">Retouren-Radar</a><a href="#konzept">Konzept</a></nav>
+</div>
+<span class="badge">Konzept-Demo von Sandhya Ravindran · kein offizielles ELYSEE-Tool · alle Daten fiktiv</span>
+</div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.chat{display:flex;flex-direction:column;height:600px}
+@media(max-width:600px){.chat{height:560px}.log{height:auto;max-height:420px}}
+.chead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--panel)}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:82%;padding:10px 14px;border-radius:14px;white-space:pre-line;animation:in .25s ease-out}
+.b.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.b.me{background:var(--acc);color:var(--panel);align-self:flex-end;border-bottom-right-radius:4px}
+.b.sys{align-self:center;background:var(--warnbg);color:var(--warn);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chips button{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:20px;padding:8px 14px;min-height:40px;font-size:14px}
+.chips button:hover{background:var(--accbg)}
+form.in{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+form.in input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+form.in button{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px}
+.log{padding:16px;display:flex;flex-direction:column;gap:10px;height:600px;overflow-y:auto}
+.ev{border-left:3px solid var(--acc);padding:6px 10px;font-size:14px;background:var(--bg);border-radius:0}
+.ev b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.ev.hand{border-left-color:var(--warn)}.ev.good{border-left-color:var(--ok)}
+.tip{font-size:14px;color:var(--soft);margin:0}
+</style>
+<section class="band" id="assistent">
+<div class="wrap">
+<h2>1 · Der Assistent</h2>
+<p class="muted" style="margin:8px 0 18px;max-width:70ch">Zwei Spuren: Endkunden (Beratung, Bestellung, Retoure) und Fachhändler (Lieferstatus, Ersatzteile, POS-Material). Was die KI nicht sicher weiß, geht mit Zusammenfassung an einen Menschen.</p>
+<div class="desk">
+<div class="card chat">
+<div class="chead">
+<div class="seg" role="group" aria-label="Kundengruppe"><button id="mK" aria-pressed="true">Endkunde</button><button id="mH" aria-pressed="false">Fachhändler</button></div>
+<button class="ghost" id="reset">Neu starten</button>
+</div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="in" id="form"><label for="q" class="note" style="position:absolute;left:-9999px">Nachricht</label><input id="q" autocomplete="off" placeholder="Passt die Classic Automatik 40 an ein schmales Handgelenk?"><button>Senden</button></form>
+</div>
+<div class="card">
+<div class="chead"><h3>Was im Hintergrund passiert</h3><span class="note">Live-Protokoll</span></div>
+<div class="log" id="log"><p class="tip">Hier sehen Sie, welches Anliegen erkannt wurde, welche Datenquelle genutzt wird und wann an einen Menschen übergeben wird.</p></div>
+</div>
+</div>
+<p class="note" style="margin-top:10px">Beispiel-Bestellnummern: EL-10234, EL-10871 · Händler-Auftrag: H-4471. Regelbasierte Demo; im Echtbetrieb übernimmt ein Sprachmodell mit Leitplanken die Erkennung.</p>
+</div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+td.miss button{border:1px dashed var(--warn);color:var(--warn);background:var(--warnbg);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
+td.miss input{width:9em;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--warnbg);color:var(--warn)}
+.meter{height:6px;background:var(--line);border-radius:3px;margin-top:6px;width:90px}.meter i{display:block;height:100%;background:var(--acc);border-radius:3px}
+</style>
+<section class="band" id="produktdaten" style="background:var(--panel);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>2 · Produktdaten-Check</h2>
+<p class="muted" style="margin:8px 0 18px;max-width:70ch">Der Assistent antwortet nur aus gepflegten Daten. Fehlende Felder sind markiert – klicken Sie auf „Ergänzen“, und der Assistent kann die Frage danach sofort beantworten.</p>
+<div class="scroll"><table class="stack" id="ptab"></table></div>
+<p class="note" style="margin-top:10px">Fiktive Beispielmodelle und -werte. Im Echtbetrieb kämen die Daten aus PIM/ERP und Herstellerangaben aller Marken.</p>
+</div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .v{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(34px,4vw,44px);line-height:1.1}
+.kpi .d{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rows{display:flex;flex-direction:column;gap:12px;padding:18px}
+.r .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.r .t{height:12px;background:var(--line);border-radius:6px;margin-top:5px;overflow:hidden}
+.r .t i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .5s}
+.r .t i.new{background:var(--warn)}
+.insight{padding:18px;display:flex;flex-direction:column;gap:12px}
+.insight p{margin:0}
+</style>
+<section class="band" id="radar">
+<div class="wrap">
+<h2>3 · Retouren-Radar</h2>
+<p class="muted" style="margin:8px 0 18px;max-width:70ch">Zeigt, warum Kunden zurückschicken und ob der Assistent wirkt. Ausgangswerte sind fiktiv; Ihre Aktionen in dieser Sitzung kommen live dazu.</p>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<div class="card"><div class="chead"><h3>Retourengründe (letzte 30 Tage)</h3><span class="note">orange = diese Sitzung</span></div><div class="rows" id="reasons"></div></div>
+<div class="card"><div class="chead"><h3>Empfehlung</h3></div><div class="insight" id="insight"></div></div>
+</div>
+<details style="margin-top:16px"><summary class="note" style="cursor:pointer">Wie die Kennzahlen berechnet werden</summary><p class="note">Bot-Lösungsquote = ohne Übergabe gelöste Gespräche ÷ alle Gespräche. Retouren vermieden = Fälle, in denen eine Alternative (Armbandtausch, Kopplungshilfe, Größenberatung) angenommen wurde. Datenlücken = Kundenfragen, für die kein geprüfter Produktwert vorlag.</p></details>
+</div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:18px}
+.cols h3{margin-bottom:6px}.cols p{margin:0;color:var(--soft)}
+.foot{background:var(--dark);color:#b9c0c8;font-size:14px}
+</style>
+<section class="band" id="konzept" style="background:var(--panel);border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Das Konzept in drei Bausteinen</h2>
+<div class="cols">
+<div><h3>KI-Assistent mit zwei Spuren</h3><p>Standardfragen von Endkunden und Juwelieren werden sofort beantwortet. Komplexes geht mit Zusammenfassung an das Team – der persönliche Ansprechpartner bleibt.</p></div>
+<div><h3>Saubere Produktdaten</h3><p>Einheitliche Pflichtfelder über alle Marken. Jede Datenlücke wird sichtbar und kann gezielt geschlossen werden, bevor sie zu einer falschen Antwort oder Retoure führt.</p></div>
+<div><h3>Retouren-Radar</h3><p>Gründe, Modelle und Bot-Wirkung auf einen Blick. So wird aus Service-Gesprächen eine Liste konkreter Verbesserungen für Produktseiten und Beratung.</p></div>
+</div>
+<h3 style="margin-top:28px">Nächste Schritte im Echtbetrieb</h3>
+<p class="muted" style="max-width:75ch">Anbindung an Shop, ERP und B2B-Portal · echte Produktdaten aller Marken · Sprachmodell mit festen Leitplanken und Quellenangabe · DSGVO-konforme Speicherung · Pilot mit einer Marke, dann Ausrollen.</p>
+</div>
+</section>
+<footer class="band foot"><div class="wrap">Konzept und Umsetzung: Sandhya Ravindran · Dezember 2026 · Eigenes Portfolio-Projekt, nicht mit ELYSEE abgestimmt; alle Produkte, Bestellungen und Kennzahlen sind fiktiv.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=[['dia','Gehäuse-Ø'],['hoehe','Gehäusehöhe'],['steg','Bandanstoß'],['wr','Wasserdicht'],['band','Armband'],['glas','Glas'],['energie','Energie'],['app','App']];
+const P=[
+{id:'p1',n:'Classic Automatik 40',d:{dia:'40 mm',hoehe:'11 mm',steg:'20 mm',wr:'5 bar',band:'Leder, Länge 120/80 mm',glas:'Saphir',energie:'Automatik, 40 h Gangreserve',app:'–'}},
+{id:'p2',n:'Sport Chronograph 44',d:{dia:'44 mm',hoehe:'',steg:'22 mm',wr:'10 bar',band:'',glas:'Mineral',energie:'Batterie, ca. 3 Jahre',app:'–'}},
+{id:'p3',n:'Damen Slim 32',d:{dia:'32 mm',hoehe:'7 mm',steg:'16 mm',wr:'3 bar',band:'Milanaise, stufenlos verstellbar',glas:'Saphir',energie:'Batterie, ca. 2 Jahre',app:'–'}},
+{id:'p4',n:'Hybrid-Smartwatch 38',d:{dia:'38 mm',hoehe:'13 mm',steg:'18 mm',wr:'5 bar',band:'',glas:'Saphir',energie:'Akku, ca. 30 Tage',app:''}}];
+const R={size:['Größe / wirkt zu groß',34,0],band:['Armband passt nicht',27,0],look:['Optik anders als erwartet',16,0],app:['Smartwatch-App / Kopplung',21,0],tech:['Technischer Defekt',9,0]};
+const S={conv:0,solved:0,hand:0,avoid:0,ret:0,gaps:0};
+const BASE={conv:412,solved:251,hand:161,avoid:38,gaps:47};
+let mode='k',flow=null,ctx={},miss=0;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(t,who='bot'){const d=document.createElement('div');d.className='b '+who;d.textContent=t;$('msgs').append(d);$('msgs').scrollTop=1e9}
+function chips(list){const c=$('chips');c.innerHTML='';list.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{say(l,'me');fn()};c.append(b)})}
+function log(title,txt,cls=''){const d=document.createElement('div');d.className='ev '+cls;const b=document.createElement('b');b.textContent=title;d.append(b,document.createTextNode(txt));const L=$('log');if(L.querySelector('.tip'))L.innerHTML='';L.prepend(d)}
+function startConv(){if(!ctx.counted){ctx.counted=1;S.conv++;draw()}}
+function solved(){if(!ctx.done){ctx.done=1;S.solved++;draw()}}
+function handover(reason){if(!ctx.done){ctx.done=1;S.hand++;draw()}const t='SV-'+(5300+Math.floor(Math.random()*600));say(`Ich übergebe an das ${mode==='k'?'Service-Team':'Innendienst-Team'}. Ticket ${t} ist angelegt – mit Ihrem Anliegen zusammengefasst, Sie müssen nichts wiederholen.\nAntwort in der Regel innerhalb von 2 Stunden (Beispiel).`);log('Übergabe an Mensch',`Ticket ${t} · Grund: ${reason} · Gesprächsverlauf als Zusammenfassung angehängt`,'hand');menu()}
+
+function menu(){flow=null;
+if(mode==='k')chips([['Produktberatung',ask],['Wo ist meine Bestellung?',order],['Retoure / Umtausch',ret],['Mit einem Menschen sprechen',()=>{startConv();handover('Kundenwunsch')}]]);
+else chips([['Lieferstatus Nachbestellung',hOrder],['Ersatzteil / Reparatur',hRep],['POS-Material bestellen',hPos],['Außendienst-Termin',hRep2]])}
+function greet(){$('msgs').innerHTML='';ctx={};miss=0;
+say(mode==='k'?'Guten Tag! Ich bin der digitale Service-Assistent. Ich helfe bei Produktfragen, Bestellungen und Retouren – und verbinde Sie jederzeit mit einem Menschen.':'Guten Tag! Hier ist der Händler-Service. Ich helfe bei Lieferstatus, Ersatzteilen, Reparaturen und POS-Material.');menu()}
+
+function pick(next){chips(P.map(p=>[p.n,()=>next(p)]))}
+function ask(){startConv();flow='ask';say('Zu welchem Modell haben Sie eine Frage?');pick(p=>{ctx.p=p;say(`Was möchten Sie zur ${p.n} wissen?`);chips([['Passt sie an ein schmales Handgelenk?',()=>ans(p,'fit')],['Wie hoch ist das Gehäuse?',()=>ans(p,'hoehe')],['Wasserdicht genug zum Schwimmen?',()=>ans(p,'wr')],['Welche App brauche ich?',()=>ans(p,'app')]])})}
+function ans(p,k){log('Anliegen erkannt',`Produktberatung · Modell: ${p.n} · Feld: ${k==='fit'?'Ø, Höhe, Bandanstoß':(F.find(f=>f[0]===k)||[k,k])[1]} · Quelle: Produktdaten`);
+if(k==='fit'){const d=p.d;if(!d.hoehe){gap(p,'hoehe');return}say(`Die ${p.n} hat ${d.dia} Durchmesser, ${d.hoehe} Höhe und ${d.steg} Bandanstoß. Faustregel: Bis ca. 16 cm Handgelenkumfang wirken Gehäuse bis 38–40 mm stimmig. ${parseInt(d.dia)>40?'Bei schmalem Handgelenk empfehle ich eher ein kleineres Modell.':'Das sollte gut passen.'}`);solved();menu();return}
+if(k==='app'&&p.d.app==='–'){say(`Die ${p.n} ist keine Smartwatch – sie braucht keine App.`);solved();menu();return}
+const v=p.d[k];if(!v){gap(p,k);return}
+say(k==='wr'?`${p.n}: ${v}. ${parseInt(v)>=10?'Schwimmen ist möglich, Tauchen nicht.':'Spritzwasser und Händewaschen ja, Schwimmen besser nicht.'}`:`${p.n} – ${F.find(f=>f[0]===k)[1]}: ${v}.`);solved();menu()}
+function gap(p,k){S.gaps++;draw();say(`Für „${F.find(f=>f[0]===k)[1]}“ der ${p.n} habe ich keinen geprüften Wert – ich rate nicht.`);log('Datenlücke',`${p.n} · ${F.find(f=>f[0]===k)[1]} fehlt → im Produktdaten-Check markiert`,'hand');handover('fehlender Produktwert')}
+
+function order(){startConv();flow='order';say('Gern. Wie lautet Ihre Bestellnummer? (z. B. EL-10234)');chips([['EL-10234',()=>orderNo('EL-10234')],['EL-10871',()=>orderNo('EL-10871')]])}
+function orderNo(n){const db={'EL-10234':'ist unterwegs – Zustellung voraussichtlich morgen bis 18 Uhr. Sendungsverfolgung habe ich Ihnen per E-Mail geschickt (Demo).','EL-10871':'wird gerade verpackt und geht heute noch raus.'};log('Anliegen erkannt',`Bestellstatus · ${n} · Quelle: Shop/ERP (Demo)`);
+if(db[n]){say(`Ihre Bestellung ${n} ${db[n]}`);solved();menu()}else{say(`Zu ${n} finde ich keine Bestellung.`);handover('Bestellung nicht gefunden')}}
+
+function ret(){startConv();flow='ret';say('Schade, dass etwas nicht passt. Um welches Modell geht es?');pick(p=>{ctx.p=p;say('Was ist der Grund?');chips(Object.entries(R).map(([k,r])=>[r[0],()=>reason(k)]))})}
+function reason(k){const p=ctx.p;ctx.r=k;log('Anliegen erkannt',`Retoure · ${p.n} · Grund: ${R[k][0]}`);
+const alt={size:'Möchten Sie die Uhr stattdessen in einer kleineren Variante? Ich prüfe die Verfügbarkeit und Sie behalten die Bestellung.',band:'Das lässt sich meist lösen: Wir schicken kostenlos ein Ersatzarmband in anderer Länge, oder ein Fachhändler in Ihrer Nähe kürzt es.',app:'Kopplungsprobleme sind oft in 2 Minuten gelöst: Bluetooth an, App aktualisieren, Uhr 10 Sekunden lang über die Krone neu starten. Hat das geholfen?',look:null,tech:null}[k];
+if(alt){say(alt);log('Retouren-Vermeidung','Alternative angeboten statt Rücksendung','good');chips([['Ja, gern',()=>{S.avoid++;R[k][2]+=0;draw();say('Wunderbar – erledigt. Keine Rücksendung nötig.');log('Retoure vermieden',`${R[k][0]} · gelöst ohne Rücksendung`,'good');solved();menu()}],['Nein, ich möchte zurückschicken',()=>doRet(k)]])}
+else doRet(k)}
+function doRet(k){S.ret++;R[k][2]++;draw();const n='RMA-'+(70000+Math.floor(Math.random()*9000));
+say(`In Ordnung. Ihre Retoure ${n} ist angelegt, das Rücksendeetikett kommt per E-Mail (Demo). Die Erstattung erfolgt nach Eingang innerhalb von 5 Werktagen (Beispiel).`);log('Retoure angelegt',`${n} · ${R[k][0]} · im Retouren-Radar gezählt`);
+if(k==='tech')handover('Defekt – Prüfung durch Werkstatt');else{solved();menu()}}
+
+function hOrder(){startConv();say('Bitte nennen Sie Ihre Auftragsnummer (z. B. H-4471).');chips([['H-4471',()=>{log('Anliegen erkannt','Händler · Lieferstatus · Quelle: B2B-Portal/ERP (Demo)');say('Auftrag H-4471: 18 von 20 Positionen versendet am 03.12. Zwei Modelle folgen am 09.12. Möchten Sie eine Teillieferung jetzt oder alles gesammelt?');chips([['Teillieferung jetzt',()=>{say('Notiert – die zwei Positionen gehen separat raus.');solved();menu()}],['Alles gesammelt',()=>{say('Notiert – wir liefern gesammelt am 09.12.');solved();menu()}]])}]])}
+function hRep(){startConv();say('Für welches Modell brauchen Sie ein Ersatzteil oder eine Reparatur?');pick(p=>{log('Anliegen erkannt',`Händler · Ersatzteil · ${p.n}`);say(`Welches Teil für die ${p.n}?`);chips([['Armband / Schließe',()=>{say('Ersatzarmband ist ab Lager verfügbar und geht morgen raus (Demo).');solved();menu()}],['Batteriewechsel',()=>{say('Batteriewechsel können Sie selbst vornehmen – die Anleitung und die Batterietype schicke ich Ihnen per E-Mail (Demo).');solved();menu()}],['Werk / Uhrwerk',()=>handover('Werkreparatur – Prüfung durch Werkstatt')]])})}
+function hPos(){startConv();say('Welches POS-Material benötigen Sie?');chips([['Display für 6 Uhren',()=>posOk('Display für 6 Uhren')],['Weihnachts-Deko-Set',()=>posOk('Weihnachts-Deko-Set')],['Preisschilder-Set',()=>posOk('Preisschilder-Set')]])}
+function posOk(x){log('Anliegen erkannt',`Händler · POS-Material · ${x}`);say(`${x} ist bestellt und kommt mit Ihrer nächsten Lieferung (Demo).`);solved();menu()}
+function hRep2(){startConv();log('Anliegen erkannt','Händler · Außendienst-Termin');handover('Terminwunsch Außendienst')}
+
+const KW=[[/bestell|liefer|paket|wo ist|status/i,()=>mode==='k'?order():hOrder()],[/retour|zurück|umtausch|erstatt|passt nicht|zu groß|zu klein/i,()=>mode==='k'?ret():say('Retouren für Händler laufen über das B2B-Portal – soll ich Sie mit dem Innendienst verbinden?')],[/ersatz|reparatur|batterie|werk|armband/i,()=>mode==='h'?hRep():ret()],[/display|pos|deko|material|preisschild/i,hPos],[/mensch|mitarbeit|anruf|telefon|außendienst/i,()=>{startConv();handover('Kundenwunsch')}],[/passt|handgelenk|groß|höhe|wasser|schwimm|app|akku|maße|durchmesser/i,()=>{startConv();const p=P.find(p=>new RegExp(p.n.split(' ')[0],'i').test(ctx.q))||null;if(p){const k=/höhe/i.test(ctx.q)?'hoehe':/wasser|schwimm/i.test(ctx.q)?'wr':/app/i.test(ctx.q)?'app':'fit';ans(p,k)}else ask()}]];
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';say(v,'me');ctx.q=v;
+const hit=KW.find(([re])=>re.test(v));if(hit){miss=0;hit[1]()}else{miss++;log('Unklar','Anliegen nicht sicher erkannt (Konfidenz niedrig)','hand');if(miss>=2){startConv();handover('Anliegen unklar')}else{say('Das habe ich nicht sicher verstanden. Worum geht es?');menu()}}});
+$('mK').onclick=()=>setMode('k');$('mH').onclick=()=>setMode('h');$('reset').onclick=greet;
+function setMode(m){mode=m;$('mK').setAttribute('aria-pressed',m==='k');$('mH').setAttribute('aria-pressed',m==='h');$('q').placeholder=m==='k'?'Passt die Classic Automatik 40 an ein schmales Handgelenk?':'Wo ist mein Auftrag H-4471?';greet()}
+
+function table(){const rows=P.map(p=>{const need=F.filter(([k])=>p.d[k]!=='–');const have=need.filter(([k])=>p.d[k]).length;const pc=Math.round(have/need.length*100);
+return `<tr><td><b>${esc(p.n)}</b><div class="meter"><i style="width:${pc}%"></i></div><span class="note">${pc}% vollständig</span></td>${F.map(([k])=>p.d[k]?`<td>${esc(p.d[k])}</td>`:`<td class="miss"><button type="button" data-p="${p.id}" data-k="${k}">Ergänzen</button></td>`).join('')}<td>${pc===100?'<span class="pill ok">Bot antwortet</span>':'<span class="pill no">Teilweise Übergabe</span>'}</td></tr>`}).join('');
+$('ptab').innerHTML=`<thead><tr><th>Modell</th>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rows}</tbody>`}
+const SAMPLE={hoehe:'14 mm',band:'Silikon, 140–210 mm',app:'Hersteller-App, iOS und Android'};
+$('ptab').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const td=b.parentElement;const i=document.createElement('input');i.value=SAMPLE[b.dataset.k]||'';i.setAttribute('aria-label','Wert eintragen');td.innerHTML='';td.append(i);i.focus();i.select();
+const save=()=>{const v=i.value.trim();if(v){P.find(p=>p.id===b.dataset.p).d[b.dataset.k]=v;log('Produktdaten ergänzt',`${P.find(p=>p.id===b.dataset.p).n} · ${F.find(f=>f[0]===b.dataset.k)[1]}: ${v} → Bot kann jetzt antworten`,'good')}table()};
+i.addEventListener('keydown',ev=>{if(ev.key==='Enter')save();if(ev.key==='Escape')table()});i.addEventListener('blur',save)});
+
+function draw(){const conv=BASE.conv+S.conv,sol=BASE.solved+S.solved,av=BASE.avoid+S.avoid;
+const K=[['Gespräche',conv,`+${S.conv} in dieser Sitzung`],['Bot-Lösungsquote',Math.round(sol/conv*100)+' %',`${BASE.hand+S.hand} Übergaben an Menschen`],['Retouren vermieden',av,`+${S.avoid} in dieser Sitzung`],['Datenlücken in Fragen',BASE.gaps+S.gaps,'Fragen ohne geprüften Wert']];
+$('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="d">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+const tot=Object.values(R).map(r=>r[1]+r[2]),max=Math.max(...tot);
+$('reasons').innerHTML=Object.values(R).sort((a,b)=>b[1]+b[2]-a[1]-a[2]).map(r=>`<div class="r"><div class="l"><span>${esc(r[0])}</span><b>${r[1]+r[2]}</b></div><div class="t" style="display:flex"><i style="width:${r[1]/max*100}%"></i><i class="new" style="width:${r[2]/max*100}%"></i></div></div>`).join('');
+const top=Object.values(R).sort((a,b)=>b[1]+b[2]-a[1]-a[2])[0];
+const tip={'Größe / wirkt zu groß':'Größenhinweis mit Handgelenk-Faustregel auf jede Produktseite und in die Beratung des Assistenten.','Armband passt nicht':'Armbandlänge als Pflichtfeld pflegen und kostenlosen Armbandtausch vor der Retoure anbieten.','Smartwatch-App / Kopplung':'Kopplungs-Anleitung in den Assistenten und als Karte in die Verpackung.','Optik anders als erwartet':'Mehr Produktfotos am Handgelenk und echte Farbangaben.','Technischer Defekt':'Defekte nach Modell und Charge auswerten und mit der Qualitätssicherung teilen.'}[top[0]];
+$('insight').innerHTML=`<p class="note">Häufigster Grund</p><p style="font-size:20px"><b>${esc(top[0])}</b> · ${top[1]+top[2]} Fälle</p><p class="note">Nächster Schritt</p><p>${esc(tip)}</p><p class="note">Bei ${BASE.gaps+S.gaps} Kundenfragen fehlte ein Produktwert – jede geschlossene Lücke im Produktdaten-Check senkt Übergaben.</p>`}
+
+table();draw();greet();
+}
+</script>
+</body>
+</html>
