@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP EWM demos – Sandhya Ravindran</title>
+<meta name="claude:search" content="A portfolio page of SAP Extended Warehouse Management (EWM) process demos and warehouse case studies, each with an AI agent idea. A drawn warehouse rack shows one bin per demo; cards and case-study panels sit below in a precise technical style with cobalt accents. Similar to a consultant project showcase.">
+<meta name="description" content="SAP EWM process demos and warehouse case studies with Joule agents, by Sandhya Ravindran.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandhya-ravindran.github.io/ewm.html">
+<meta property="og:title" content="SAP EWM demos and case studies – Sandhya Ravindran">
+<meta property="og:description" content="Ten SAP EWM process demos and six warehouse case studies, each with a Joule agent.">
+<meta property="og:image" content="https://sandhya-ravindran.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · theme: cobalt (by request) · signature: the freight route, trucks carrying my career between stops
+   VOICE: declarative and specific, like a good changelog: the stop, the date, the result.
+   IDEA: a transport cockpit – my work as a lane with locations, freight in motion, every stop opens its record.
+   PICTURE: the route drawn on an ASCII traffic field, trucks moving, one stop open beside it.
+   LAYOUT: edge nav, headline left with lead right, cockpit full width, projects text left and replay right, paper band for experience, one graphite footer. */
+:root{color-scheme:light dark;
+--paper:light-dark(oklch(98.6% .005 250),oklch(17% .02 262));--paper-2:light-dark(oklch(96.2% .008 252),oklch(20% .022 262));--paper-3:light-dark(oklch(93% .011 252),oklch(24% .024 262));
+--ink:light-dark(oklch(21% .028 262),oklch(94% .01 250));--ink-2:light-dark(oklch(36% .022 260),oklch(82% .015 255));--muted:light-dark(oklch(50% .018 258),oklch(68% .02 256));
+--rule:light-dark(oklch(90% .009 252),oklch(30% .025 262));--rule-2:light-dark(oklch(83% .012 252),oklch(37% .03 262));
+--gr:oklch(21% .024 262);--gr-2:oklch(26.5% .026 262);--gr-ink:oklch(93% .01 250);--gr-muted:oklch(69% .022 256);
+--acc:light-dark(oklch(52% .19 258),oklch(66% .16 256));--acc-2:oklch(76% .13 254);--wash:light-dark(oklch(95% .028 256),oklch(26% .06 258));--acc-ink:oklch(98.6% .005 250);--acc-edge:oklch(39% .16 260);
+--err:light-dark(oklch(53% .19 27),oklch(68% .16 27));
+--g1:light-dark(oklch(89% .025 254),oklch(27% .03 262));--g2:light-dark(oklch(81% .045 255),oklch(33% .05 260));--g3:light-dark(oklch(70% .085 256),oklch(43% .09 258));--g4:light-dark(oklch(60% .13 257),oklch(55% .13 257));
+--key:light-dark(oklch(99.4% .003 250),oklch(26% .025 262));--key-edge:light-dark(oklch(80% .016 254),oklch(14% .02 262));
+--f-d:"Familjen Grotesk",system-ui,sans-serif;--f-b:"IBM Plex Sans",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink-2);font:16.5px/1.55 var(--f-b);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.028em;line-height:1.02;margin:0;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;font-weight:500}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+a{color:inherit;text-decoration-color:var(--rule-2);text-underline-offset:.2em}a:hover{text-decoration-color:var(--acc)}
+.mono{font-family:var(--f-m);font-size:.92em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;transition:none}
+.key{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);font:500 15px var(--f-d);text-decoration:none;cursor:pointer;box-shadow:0 3px 0 0 var(--key-edge),0 6px 8px -4px oklch(21% .028 262 / .28);transition:transform .12s ease-out,box-shadow .12s ease-out}
+.key:hover{transform:translateY(-1px)}.key:active{transform:translateY(3px);box-shadow:inset 0 1px 2px oklch(21% .028 262 / .14)}
+.key.p{background:var(--acc);border-color:var(--acc-edge);color:var(--acc-ink);box-shadow:0 3px 0 0 var(--acc-edge),0 6px 8px -4px oklch(30% .12 260 / .45)}
+.cut{background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 1px 2px oklch(21% .028 262 / .06)}
+@supports (corner-shape:bevel){.cut{border-radius:16px 4px 16px 4px;corner-shape:bevel round bevel round}}
+.replay{font:500 14px var(--f-d);min-height:40px;padding:0 14px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 0 var(--key-edge)}
+.replay:active{transform:translateY(2px);box-shadow:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.nav b{font:600 19px var(--f-d);letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:10px}
+.nav b i{width:3px;height:22px;background:var(--acc);border-radius:2px}
+.nav .l{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center}
+.nav .l a{font-size:15px;text-decoration:none;color:var(--ink-2);padding:10px 0}.nav .l a:hover{color:var(--acc)}
+.nav .l a.key{min-height:40px;padding:0 16px;color:var(--ink)}
+@media(max-width:720px){.nav .l a{display:none}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap"><b><i></i><a href="index.html" style="text-decoration:none">Sandhya Ravindran</a></b><div class="l"><a href="index.html#projects">All projects</a><a href="#demos">Process demos</a><a href="#cases">Case studies</a><a class="key" href="#contact">Contact me</a></div></div></nav>
+
+<style>
+.eh .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+@media(max-width:860px){.eh .top{grid-template-columns:minmax(0,1fr)}}
+.eh .lead{font-size:18px;margin:0;max-width:46ch}
+.when{font:500 14px var(--f-d);color:var(--muted);margin:0 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px}
+.facts b{font:500 14px var(--f-d);color:var(--muted);margin-right:6px}
+.rk{margin-top:clamp(24px,3.5vw,40px);padding:clamp(14px,2vw,22px)}
+.rk .ctop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule);font:500 14px var(--f-d);color:var(--muted)}
+.rk svg{display:block;width:100%;height:auto;margin-top:14px}
+.rk .up{stroke:var(--ink);stroke-width:2;fill:var(--paper-2)}
+.rk .beam{fill:var(--acc)}
+.rk .bin text{font:600 14px var(--f-d);fill:var(--ink)}
+.rk .bin .yr{font:400 11.5px var(--f-m);fill:var(--muted)}
+.rk .bin .slotbg{fill:transparent;stroke:var(--rule-2);stroke-dasharray:4 5}
+.rk .bin .pal{fill:var(--paper-3);stroke:var(--rule-2)}
+.rk .bin.live .pal{fill:var(--wash);stroke:var(--acc)}
+.rk .bin.live .slotbg{stroke:var(--acc);stroke-dasharray:none}
+.rk .bin{cursor:pointer}.rk .bin:hover .slotbg,.rk .bin:focus-visible .slotbg{stroke:var(--acc);stroke-width:2}
+.rk .bin:focus{outline:none}
+.legend{font:500 13px var(--f-d);color:var(--muted);margin:10px 0 0}
+</style>
+<header class="band eh" id="top">
+<div class="wrap">
+<div class="top">
+<div><p class="when">Portfolio project, 2026–2027</p><h1>One warehouse, end to end in SAP EWM.</h1></div>
+<div>
+<p class="lead">Ten process demos from inbound to goods issue, and six warehouse case studies with a Joule agent each. Every demo pairs a clickable simulation with a recording from an S/4HANA system.</p>
+<div class="acts"><a class="key p" href="#demos">See the demos</a><a class="key" href="#cases">Read the case studies</a></div>
+</div>
+</div>
+<div class="facts"><span><b>System</b>SAP S/4HANA, embedded EWM</span><span><b>AI</b>SAP Joule Studio (certified developer)</span><span><b>Live</b><span id="livecount"></span></span></div>
+<div class="rk cut">
+<div class="ctop"><span>The rack: one bin per demo</span><span>Filled bin = demo live</span></div>
+<svg id="rack" viewBox="0 0 720 340" role="img" aria-label="Warehouse rack with one bin per demo"></svg>
+<p class="legend">Select a bin to jump to its demo.</p>
+</div>
+</div>
+</header>
+
+<style>
+.dm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.dc{padding:18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:80px}
+.dc .k{font:500 13px var(--f-d);color:var(--muted)}
+.dc h3{font-size:20px;font-weight:600}
+.dc p{margin:0;font-size:15px}
+.dc .st{font:400 13px var(--f-m);color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--rule)}
+.dc.live .st{color:var(--acc)}
+.dc.hl{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sub{margin:10px 0 0;max-width:60ch}
+</style>
+<section class="band" id="demos" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+<h2>Process demos</h2>
+<p class="sub">Simulations are simplified to show how EWM decides; the recordings show the same steps in the system.</p>
+<div class="dm" id="dm"></div>
+</div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--rule);scroll-margin-top:70px}
+.proj:first-child{border-top:0;padding-top:0}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj h2{margin-bottom:14px;font-size:clamp(24px,2.8vw,32px)}
+.intro{margin:0;max-width:52ch}
+.notes{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 16px;font-size:15.5px;margin:0}
+.notes b{font:500 14px var(--f-d);color:var(--muted);padding-top:1px}
+@media(max-width:600px){.notes{grid-template-columns:minmax(0,1fr);gap:2px}.notes b{margin-top:10px}}
+.tw{padding:clamp(14px,2.2vw,22px)}
+.tw .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule);font:500 14px var(--f-d);color:var(--muted)}
+.tw .j{margin-top:14px;padding:12px 14px;background:var(--wash);border-radius:6px;font-size:15px}
+.tw .j b{display:block;font:500 13px var(--f-d);color:var(--acc);margin-bottom:4px}
+</style>
+<section class="band" id="cases" style="border-top:1px solid var(--rule);background:var(--paper-2)">
+<div class="wrap">
+<h2 style="margin-bottom:clamp(24px,3vw,40px)">Warehouse case studies</h2>
+<div id="cs"></div>
+</div>
+</section>
+
+<style>
+.contact{background:var(--gr);color:var(--gr-ink)}
+.contact h2{color:var(--gr-ink);font-size:clamp(36px,5vw,60px)}
+.contact p{max-width:56ch;color:var(--gr-muted);margin:14px 0 0}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:24px;padding-top:16px;border-top:1px solid var(--gr-2);font-size:17px}
+.contact .mono{color:var(--acc-2)}
+.contact a{color:var(--gr-ink);text-decoration-color:var(--gr-muted)}.contact a:hover{text-decoration-color:var(--acc-2)}
+</style>
+<footer class="band contact" id="contact">
+<div class="wrap">
+<h2>Let’s talk</h2>
+<p>Open to roles in product ownership, IT project coordination, implementation and customer success in Germany. Available immediately.</p>
+<div class="row">
+<span class="mono">sandhya.a.ravindran@gmail.com</span>
+<a href="https://www.linkedin.com/in/sandhya-ravindran">linkedin.com/in/sandhya-ravindran</a>
+<span>Bochum, Germany</span>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const demos=[
+ {k:"Structure",t:"How a warehouse is modelled",d:"Click through warehouse number, storage types, sections and bins.",from:"16 Dec",live:false},
+ {k:"Products",t:"Products and bins",d:"See how a product's putaway and removal settings drive every later step.",from:"18 Dec",live:false},
+ {k:"Putaway",t:"Where putaway goes",d:"Pick a product and watch the search sequence choose the storage type and bin.",from:"18 Dec",live:false},
+ {k:"Inbound",t:"Inbound, truck to bin",d:"Step a purchase order through inbound delivery, putaway task and goods receipt.",from:"21 Dec",live:false},
+ {k:"Orders",t:"Warehouse tasks vs. orders",d:"Change a warehouse order limit and watch the tasks regroup.",from:"23 Dec",live:false},
+ {k:"Waves",t:"Outbound and waves",d:"Release a wave and see picking tasks appear.",from:"28 Dec",live:false},
+ {k:"Picking",t:"Which pallet gets picked",d:"Switch between FIFO and shelf-life expiry and see which bin is picked.",from:"30 Dec",live:false},
+ {k:"Packing",t:"Packing and goods issue",d:"Pack items into a handling unit, stage it and post goods issue.",from:"4 Jan",live:false},
+ {k:"Inventory",t:"Stock types and inventory",d:"Count a bin, find the difference and post it.",from:"6 Jan",live:false},
+ {k:"Monitor",t:"Warehouse monitor and RF",d:"Confirm a task on a simulated handheld scanner.",from:"8 Jan",live:false},
+ {k:"Joule",t:"Joule agent prototype",d:"An agent spots stuck outbound tasks before truck cut-off and suggests the fix.",from:"11 Jan",live:false}
+];
+const cases=[
+ {t:"From layout drawing to EWM bins",s:"A veterinary wholesaler opens a new distribution centre for more than 14,000 articles.",b:"A bin generator: aisles, bays and levels in, a structured bin list with coordinates and sort sequence out, ready for mass upload.",e:"Storage bins, bin sorting, activity areas.",j:"Describe the layout in plain words (12 aisles, 20 bays, 5 levels, floor level for fast movers) and the agent drafts the bin master data."},
+ {t:"Cold-chain compliance before goods issue",s:"A veterinary pharma wholesaler must prove temperature-controlled handling for regulated products.",b:"A compliance check: an outbound delivery is tested for cold storage, packaging and carrier before goods issue is allowed.",e:"Cold storage type, packaging specifications, incompatibilities, goods issue.",j:"The agent flags deliveries at risk of breaking the cold chain before cut-off and says what is missing."},
+ {t:"Turning around inventory accuracy",s:"After a carve-out, a distributor's stock figures no longer match the shelves.",b:"An inventory health dashboard on sample SD/MM/EWM data: ABC/XYZ analysis, slow movers, count differences per storage type.",e:"Physical inventory, stock types, warehouse monitor.",j:"Ask which bins to count this week; the agent ranks them by risk and value, one line of reasoning each."},
+ {t:"Redesigning picking and outbound",s:"A kitchen-systems maker's pickers walk too far and trucks leave late.",b:"A picking simulator comparing single-order, wave and zone picking on the same orders: travel distance and on-time trucks.",e:"Waves, warehouse order creation rules, stock removal strategies.",j:"The agent proposes tomorrow's wave release times and grouping; a supervisor accepts or changes them."},
+ {t:"Designing a warehouse for a new product range",s:"A lab-supplies producer takes over 2,400 new articles and needs storage space by next quarter.",b:"A rack-sizing calculator: article dimensions and demand in, bin sizes, rack count and aisle layout out.",e:"Storage types, bin types and sizes, mapped into EWM.",j:"The agent reads the article list and proposes a storage type per product, with its reasoning, for a planner to approve."},
+ {t:"Choosing a warehouse management system",s:"A research organisation compares SAP EWM with other systems before a public tender.",b:"A weighted selection scorecard: requirements, weights, vendor scores and a clear recommendation.",e:"Fit-to-standard check of EWM functions against the requirement catalogue.",j:"The agent turns workshop notes into structured requirements and flags gaps against standard EWM."}
+];
+const live=demos.filter(d=>d.live).length;
+document.getElementById('livecount').textContent=`${live} of ${demos.length} demos`;
+document.getElementById('dm').innerHTML=demos.map((d,i)=>`<article class="dc cut${d.live?' live':''}" id="demo-${i+1}"><span class="k">${esc(d.k)}</span><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><span class="st">${d.live?'Live demo':'Live from '+esc(d.from)}</span>${d.live&&d.href?`<a class="key" href="${esc(d.href)}">Open demo</a>`:''}</article>`).join('');
+document.getElementById('cs').innerHTML=cases.map((c,i)=>`<article class="proj" id="case-${i+1}"><div><p class="when">Case study ${i+1} · in progress</p><h2>${esc(c.t)}</h2><p class="intro">${esc(c.s)}</p></div>
+<div class="cut tw"><div class="top"><span>Self-initiated case study</span><span>Fictional company</span></div><div class="notes"><b>What I build</b><span>${esc(c.b)}</span><b>SAP EWM</b><span>${esc(c.e)}</span></div><div class="j"><b>Joule twist</b>${esc(c.j)}</div></div></article>`).join('');
+
+const svg=document.getElementById('rack');
+const cols=6,rows=2,x0=30,y0=20,bw=110,bh=140;
+let s='';
+for(let r=0;r<rows;r++){
+ for(let c=0;c<cols;c++){
+  const i=r*cols+c,d=demos[i],x=x0+c*bw,y=y0+r*(bh+12);
+  s+=`<g class="bin${d&&d.live?' live':''}" tabindex="${d?0:-1}" data-n="${d?i+1:''}" role="${d?'link':'presentation'}" aria-label="${d?esc(d.t):''}">
+  <rect class="slotbg" x="${x+10}" y="${y+8}" width="${bw-20}" height="${bh-22}" rx="4"/>
+  <text x="${x+18}" y="${y+30}">${esc(d?d.k:'Next')}</text><text class="yr" x="${x+18}" y="${y+48}">${d?(d.live?'live':esc(d.from)):''}</text>
+  <rect class="pal" x="${x+22}" y="${y+62}" width="${bw-44}" height="${bh-94}" rx="3"/>
+  <rect class="pal" x="${x+18}" y="${y+bh-30}" width="${bw-36}" height="8" rx="1"/></g>`;
+ }
+ s+=`<rect class="beam" x="${x0-4}" y="${y0+r*(bh+12)+bh-18}" width="${cols*bw+8}" height="8" rx="1"/>`;
+}
+for(let c=0;c<=cols;c++)s+=`<rect class="up" x="${x0+c*bw-5}" y="${y0-6}" width="8" height="${rows*(bh+12)+4}" rx="1"/>`;
+svg.innerHTML=s;
+const go=n=>{location.hash='demo-'+n};
+svg.addEventListener('click',e=>{const g=e.target.closest('.bin');if(g&&g.dataset.n)go(g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.bin');if(g&&g.dataset.n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.n)}});
+const hl=()=>{document.querySelectorAll('.dc.hl').forEach(x=>x.classList.remove('hl'));const el=location.hash.startsWith('#demo-')&&document.getElementById(location.hash.slice(1));if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}};
+window.addEventListener('hashchange',hl);hl();
+}
+</script>
+</body>
+</html>
