@@ -4,605 +4,419 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandhya Ravindran – Portfolio</title>
-<meta name="claude:search" content="A one-page portfolio for an SAP EWM-focused logistics profile in a precise technical style: cool near-white paper, blue-grey ink, cobalt accent and keycap buttons. The top is a carousel of six career stops that advances on its own, with a draggable timeline underneath. Below, an interactive SAP EWM and TM logistics assistant and animated project replays.">
+<meta name="claude:search" content="A portfolio for an SAP EWM-focused logistics profile, styled like a logistics brand: a dark charcoal hero with teal-to-orange light bars and stacked shipping containers, a career route with a moving truck, and a bright project tracker dashboard where projects, case studies and demos appear as shipments with a route map, detail panel and searchable table.">
 <meta name="description" content="SAP EWM-focused logistics profile in Bochum, Germany: SAP SD/MM project experience, product ownership, SAP Joule Studio, and SAP EWM process demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sandhya-ravindran.github.io/">
-<meta property="og:title" content="Portfolio &amp; live demo – Sandhya Ravindran">
+<meta property="og:title" content="Portfolio – Sandhya Ravindran">
 <meta property="og:description" content="SAP EWM-focused profile in Bochum: warehouse process demos, case studies with Joule agents, and SAP SD/MM project experience.">
 <meta property="og:image" content="https://sandhya-ravindran.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Hallmark · theme: cobalt (by request) · signature: the freight route, trucks carrying my career between stops
-   VOICE: declarative and specific, like a good changelog: the stop, the date, the result.
-   IDEA: a transport cockpit – my work as a lane with locations, freight in motion, every stop opens its record.
-   PICTURE: the route drawn on an ASCII traffic field, trucks moving, one stop open beside it.
-   LAYOUT: edge nav, headline left with lead right, cockpit full width, projects text left and replay right, paper band for experience, one graphite footer. */
-:root{color-scheme:light dark;
---paper:light-dark(oklch(98.6% .005 250),oklch(17% .02 262));--paper-2:light-dark(oklch(96.2% .008 252),oklch(20% .022 262));--paper-3:light-dark(oklch(93% .011 252),oklch(24% .024 262));
---ink:light-dark(oklch(21% .028 262),oklch(94% .01 250));--ink-2:light-dark(oklch(36% .022 260),oklch(82% .015 255));--muted:light-dark(oklch(50% .018 258),oklch(68% .02 256));
---rule:light-dark(oklch(90% .009 252),oklch(30% .025 262));--rule-2:light-dark(oklch(83% .012 252),oklch(37% .03 262));
---gr:oklch(21% .024 262);--gr-2:oklch(26.5% .026 262);--gr-ink:oklch(93% .01 250);--gr-muted:oklch(69% .022 256);
---acc:light-dark(oklch(52% .19 258),oklch(66% .16 256));--acc-2:oklch(76% .13 254);--wash:light-dark(oklch(95% .028 256),oklch(26% .06 258));--acc-ink:oklch(98.6% .005 250);--acc-edge:oklch(39% .16 260);
---err:light-dark(oklch(53% .19 27),oklch(68% .16 27));
---g1:light-dark(oklch(89% .025 254),oklch(27% .03 262));--g2:light-dark(oklch(81% .045 255),oklch(33% .05 260));--g3:light-dark(oklch(70% .085 256),oklch(43% .09 258));--g4:light-dark(oklch(60% .13 257),oklch(55% .13 257));
---key:light-dark(oklch(99.4% .003 250),oklch(26% .025 262));--key-edge:light-dark(oklch(80% .016 254),oklch(14% .02 262));
---f-d:"Familjen Grotesk",system-ui,sans-serif;--f-b:"IBM Plex Sans",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,monospace}
+:root{color-scheme:light dark;--char:#17181b;--char2:#212328;--char3:#2c2f35;--on:#eef0f3;--on2:#a6abb4;--teal:#2f7480;--teal2:#7fb7c0;--peach:#f3a27b;--orange:#e8562a;--blue:#2f6fe4;
+--bg:light-dark(#eceef4,#101114);--card:light-dark(#ffffff,#1b1d21);--ink:light-dark(#14161a,#eef0f3);--ink2:light-dark(#4b5059,#b6bbc4);--mute:light-dark(#7a808a,#8b919b);--line:light-dark(#e3e5ec,#2b2e34);--chip:light-dark(#f2f3f7,#24272c);
+--grad:linear-gradient(90deg,#1e3d45 0%,#2f7480 22%,#c9a08a 55%,#f3a27b 72%,#e8562a 100%);
+--fd:Manrope,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink-2);font:16.5px/1.55 var(--f-b);font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.028em;line-height:1.02;margin:0;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
-h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;font-weight:500}
-.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
-a{color:inherit;text-decoration-color:var(--rule-2);text-underline-offset:.2em}a:hover{text-decoration-color:var(--acc)}
-.mono{font-family:var(--f-m);font-size:.92em}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px;transition:none}
-.key{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);font:500 15px var(--f-d);text-decoration:none;cursor:pointer;box-shadow:0 3px 0 0 var(--key-edge),0 6px 8px -4px oklch(21% .028 262 / .28);transition:transform .12s ease-out,box-shadow .12s ease-out}
-.key:hover{transform:translateY(-1px)}.key:active{transform:translateY(3px);box-shadow:inset 0 1px 2px oklch(21% .028 262 / .14)}
-.key.p{background:var(--acc);border-color:var(--acc-edge);color:var(--acc-ink);box-shadow:0 3px 0 0 var(--acc-edge),0 6px 8px -4px oklch(30% .12 260 / .45)}
-.cut{background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 1px 2px oklch(21% .028 262 / .06)}
-@supports (corner-shape:bevel){.cut{border-radius:16px 4px 16px 4px;corner-shape:bevel round bevel round}}
-.replay{font:500 14px var(--f-d);min-height:40px;padding:0 14px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 0 var(--key-edge)}
-.replay:active{transform:translateY(2px);box-shadow:none}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--fd);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--orange);color:#fff}.btn.g{border-color:#4a4e56;color:var(--on)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.id{font:500 12.5px var(--fm)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.nav b{font:600 19px var(--f-d);letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:10px}
-.nav b i{width:3px;height:22px;background:var(--acc);border-radius:2px}
-.nav .l{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center}
-.nav .l a{font-size:15px;text-decoration:none;color:var(--ink-2);padding:10px 0}.nav .l a:hover{color:var(--acc)}
-.nav .l a.key{min-height:40px;padding:0 16px;color:var(--ink)}
-@media(max-width:720px){.nav .l a{display:none}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(23,24,27,.86);backdrop-filter:blur(10px);color:var(--on);border-bottom:1px solid #2a2c31}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--fd);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--on2);font:500 15px var(--fd);padding:8px 0}.nav nav a:hover{color:#fff}
+.nav nav a.btn{color:#fff;padding:0 16px;min-height:40px}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+.cert{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:4px 12px 4px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid #3a3d44;transition:border-color .2s}
+.cert:hover{border-color:var(--peach)}
+.cert svg{width:26px;height:28px;flex:none}
+.cert span{display:flex;flex-direction:column;line-height:1.1;font:500 12px var(--fd);color:var(--on2)}
+.cert b{font:700 12px var(--fd);color:#fff}
+.lft{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:420px){.cert span{display:none}.cert{padding:4px}}
+.aib{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--fd);padding:3px 9px;border-radius:999px;background:light-dark(#fff1ea,#2e1d16);color:light-dark(#b9441c,#f3a27b);white-space:nowrap}
+.aib svg,.twist b svg{width:12px;height:12px;flex:none}
+.twist{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#fff5f0,#2a1c16);font-size:14px;color:var(--ink2)}
+.twist b{display:flex;align-items:center;gap:6px;font:700 13px var(--fd);color:light-dark(#b9441c,#f3a27b);margin-bottom:2px}
+
 </style>
-<nav class="nav" aria-label="Sections"><div class="wrap"><b><i></i>Sandhya Ravindran</b><div class="l"><a href="#route">Route</a><a href="#projects">Projects</a><a href="ewm.html">EWM demos</a><a href="#experience">Experience</a><a class="key" href="#contact">Contact me</a></div></div></nav>
+<header class="nav"><div class="wrap">
+<div class="lft"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2f7480"/><stop offset="1" stop-color="#e8562a"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)"/><path d="M10 20V12h5a3 3 0 010 6h-5M15 18l5 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sandhya Ravindran</a></div>
+<nav aria-label="Sections"><a href="#route">Route</a><a href="#tracker">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="btn o" href="#contact">Contact me</a></nav>
+</div></header>
 
 <style>
-.hero{position:relative;padding-bottom:clamp(28px,4vw,56px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end}
-@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}}
-.hero .lead{font-size:18px;margin:0;max-width:46ch}
-.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
-.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px}
-.facts b{font:500 14px var(--f-d);color:var(--muted);margin-right:6px}
-.cock{position:relative;margin-top:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);overflow:hidden}
-@media(max-width:900px){.cock{grid-template-columns:minmax(0,1fr)}}
-.map{position:relative;min-height:clamp(200px,38vw,360px);border-right:1px solid var(--rule)}
-@media(max-width:900px){.map{border-right:0;border-bottom:1px solid var(--rule)}}
-.map canvas{position:absolute;inset:0;width:100%;height:100%;background-image:radial-gradient(var(--g1) 1px,transparent 1px);background-size:8px 16px}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.map .bar{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 13px var(--f-d);color:var(--muted);z-index:1}
-.map .bar span{background:var(--paper);padding:2px 6px}
-.lane-base{fill:none;stroke:var(--rule-2);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.lane-dash{fill:none;stroke:var(--paper);stroke-width:1.5;stroke-dasharray:6 8}
-.lane-done{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.stop{cursor:pointer}.stop circle.o{fill:var(--paper);stroke:var(--ink);stroke-width:2}.stop circle.i{fill:var(--ink)}
-.stop:hover circle.o,.stop.on circle.o{stroke:var(--acc);stroke-width:3}.stop.on circle.i{fill:var(--acc)}
-.stop text{font:600 14px var(--f-d);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px}.stop text.y{font:400 12px var(--f-m);fill:var(--muted)}
-.stop:focus-visible{outline:none}.stop:focus-visible circle.o{stroke:var(--acc);stroke-width:4}
-.truck{cursor:pointer}.truck .box{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}.truck .cab{fill:var(--ink)}
-.truck .win{fill:var(--acc-2)}.truck .stripe{fill:var(--acc)}.truck .wh{fill:var(--ink)}
-.truck.on .box{fill:var(--wash);stroke:var(--acc)}
-.truck:focus{outline:none}.truck:focus-visible .box{stroke:var(--acc);stroke-width:2}
-
-.truck text{font:500 13px var(--f-d);fill:var(--acc);paint-order:stroke;stroke:var(--paper);stroke-width:4px;opacity:0}.truck.on text,.truck:hover text,.truck:focus-visible text{opacity:1}
-.info{padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:12px;background:var(--paper)}
-.info .k{font:500 13px var(--f-d);color:var(--muted)}
-.info h3{font-size:24px;font-weight:600}
-.info .ss{font:500 14px var(--f-d);color:var(--ink);display:flex;align-items:center;gap:6px}
-.info .ss svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
-.info dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0;font-size:14.5px;border-top:1px solid var(--rule);padding-top:10px}
-.info dt{font:500 13.5px var(--f-d);color:var(--muted)}.info dd{margin:0}
-.info ul{margin:0;padding-left:18px;font-size:14.5px}.info li{margin-bottom:4px}
-.info .key{align-self:flex-start;min-height:42px}
-.stopkeys{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--rule);grid-column:1/-1;background:var(--paper-2)}
-.stopkeys button{font:500 13.5px var(--f-d);min-height:38px;padding:0 12px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 0 var(--key-edge)}
-.stopkeys button[aria-pressed=true]{transform:translateY(2px);box-shadow:inset 0 1px 2px oklch(21% .028 262 / .18);background:var(--wash);border-color:var(--acc)}
-.legend{font:500 13px var(--f-d);color:var(--muted);margin:10px 0 0}
+.hero{background:var(--char);color:var(--on);position:relative;overflow:hidden;padding:clamp(40px,6vw,88px) 0 0}
+.bars{position:absolute;inset:0 -40px 0 0;background:var(--grad);opacity:.9;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 26px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 26px);animation:drift 14s linear infinite alternate}
+.bars::after{content:"";position:absolute;inset:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--char) 0%,rgba(23,24,27,.55) 40%,rgba(23,24,27,.2) 70%,var(--char) 100%);z-index:1}
+@keyframes drift{to{background-position:400px 0;transform:translateX(-30px)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap.k{display:block}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--fd);color:var(--on2);background:rgba(255,255,255,.06);border:1px solid #34373d;padding:6px 12px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#3ccf91;box-shadow:0 0 0 4px rgba(60,207,145,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(60,207,145,0)}}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:800;margin:18px 0 0;color:#fff}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:#c9cdd4;max-width:44ch;margin:18px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.vbadge{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 18px 10px 10px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid #3a3d44;text-decoration:none;transition:border-color .2s,transform .2s}
+.vbadge:hover{border-color:var(--peach);transform:translateY(-2px)}
+.vbadge .sapl{width:150px;height:auto;flex:none;background:#fff;border-radius:12px;padding:8px 10px}
+.vbadge span{display:flex;flex-direction:column;gap:2px;font:500 13.5px var(--fb);color:var(--on2)}
+.vbadge b{font:700 16px var(--fd);color:#fff}
+.yard{position:relative;aspect-ratio:1.15}
+.yard svg{width:100%;height:100%;display:block;overflow:visible}
+.box{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(28px,4vw,52px);background:#2c2f35;border-top:1px solid #2c2f35}
+.kpis div{background:var(--char);padding:20px max(2vw,14px)}
+.kpis b{display:block;font:800 clamp(28px,3.4vw,40px) var(--fd);color:#fff}
+.kpis span{font-size:14px;color:var(--on2)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="band hero" id="route">
+<section class="hero" id="top">
+<div class="bars" aria-hidden="true"></div>
 <div class="wrap">
-<div class="top">
-<h1>Warehouse processes, made to run in SAP EWM.</h1>
 <div>
-<p class="lead">SAP logistics profile aimed at EWM consulting: three years coordinating SAP SD/MM projects, a year as Product Owner taking a stalled product live, and certified in SAP Joule Studio. Six stops, from SAP in Chennai to SAP EWM now.</p>
-<div class="acts"><a class="key p" href="#projects">See the projects</a><a class="key" href="ewm.html">Open the EWM demos</a></div>
+<span class="eyebrow"><i></i>Open to SAP EWM consultant roles · available now</span>
+<h1>Warehouse processes, made to run in <span>SAP EWM.</span></h1>
+<p>Three years coordinating SAP SD/MM projects, a year as Product Owner taking a stalled product live, and certified in SAP Joule Studio. Now building SAP EWM process demos and warehouse case studies.</p>
+<div class="acts"><a class="btn o" href="#tracker">Open the project tracker</a><a class="btn g" href="#route">See my route</a></div>
+<a class="vbadge" href="https://www.credly.com/badges/c69118d0-4ed7-47b9-b697-8c679b8c3193/public_url"><img class="sapl" src="sap-certified.png" alt="SAP Certified Associate" width="180" height="60"><span><b>SAP Certified – Joule Studio Developer</b>C_JSD · 2026 · Verified on Credly</span></a>
 </div>
+<div class="yard" aria-hidden="true"><svg viewBox="0 0 520 450" id="yard"></svg></div>
 </div>
-<div class="facts"><span><b>Based in</b>Bochum, Germany</span><span><b>Work permit</b>valid for Germany</span><span><b>Languages</b>English fluent, German B2</span><span><b>Certified</b>SAP Joule Studio Developer</span><span><b>Now</b>building SAP EWM process demos; preparing SAP TM (C_S4TM)</span><span><b>Available</b>immediately</span></div>
-
-<style>
-.car{margin-top:clamp(24px,3.5vw,40px);padding:clamp(14px,2vw,22px)}
-.car .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule);font:500 14px var(--f-d);color:var(--muted)}
-.car .ctl{display:flex;gap:8px}
-.car .ctl .replay{display:inline-flex;align-items:center;gap:6px}
-.car .ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:16px 0 0}
-.track::-webkit-scrollbar{display:none}
-.track:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 48px;padding:8px 4px 4px}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
-.card .n{font:500 14px var(--f-d);color:var(--muted)}
-.card .place{font:600 clamp(44px,6vw,76px)/1 var(--f-d);letter-spacing:-.035em;color:var(--ink);margin:6px 0 4px}
-.card .yr{font:400 15px var(--f-m);color:var(--acc)}
-.card h3{font-size:24px;font-weight:600}
-.card .org{color:var(--muted);margin:4px 0 10px;font-size:15px}
-.card .ss{display:flex;align-items:center;gap:6px;font:500 14px var(--f-d);color:var(--ink);margin-bottom:10px}
-.card .ss svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
-.card dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0 0 12px;font-size:15px;border-top:1px solid var(--rule);padding-top:10px}
-.card dt{font:500 14px var(--f-d);color:var(--muted)}.card dd{margin:0}
-.card .key{min-height:42px}
-.tline{position:relative;margin:22px 8px 4px;padding-top:6px;touch-action:none}
-.rail{position:relative;height:4px;border-radius:2px;background:var(--rule-2);margin:0 calc(100% / 12)}
-.rail .fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);border-radius:2px;background:var(--acc);transition:width .6s ease-out}
-.ticks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-12px}
-.ticks button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:500 13.5px var(--f-d);cursor:pointer}
-.ticks button i{width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--rule-2)}
-.ticks button span{font:400 11.5px var(--f-m)}
-.ticks button.past i{border-color:var(--acc);background:var(--acc)}
-.ticks button[aria-current=true]{color:var(--ink)}
-@media(max-width:600px){.ticks button{font-size:12px}.ticks button span{display:none}}
-.knob2{position:absolute;top:-8px;left:0;width:30px;height:26px;margin-left:-15px;border:1px solid var(--acc-edge);border-radius:6px;background:var(--acc);box-shadow:0 3px 0 0 var(--acc-edge),0 6px 8px -4px oklch(30% .12 260 / .45);cursor:grab;transform:translateX(var(--x,0px));transition:transform .6s ease-out}
-.knob2::before{content:'';position:absolute;inset:7px 9px;background:repeating-linear-gradient(90deg,var(--acc-ink) 0 1.5px,transparent 1.5px 4px);opacity:.75}
-.knob2.drag{cursor:grabbing;transition:none}
-.knob2:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-</style>
-<div class="car cut" id="car" aria-roledescription="carousel" aria-label="My career in six stops">
-<div class="ctop"><span>My route in six stops</span><div class="ctl">
-<button class="replay" type="button" id="cprev" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button class="replay" type="button" id="cplay" aria-pressed="true">Pause</button>
-<button class="replay" type="button" id="cnext" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="wrap k"><div class="kpis">
+<div><b data-n="4">4</b><span>years in software and SAP delivery</span></div>
+<div><b data-n="6">6</b><span>apps taken live as Product Owner</span></div>
+<div><b data-n="11">11</b><span>SAP EWM demos in the build</span></div>
+<div><b data-n="6">6</b><span>warehouse case studies with Joule</span></div>
 </div></div>
-<div class="track" id="track" tabindex="0" aria-live="off"></div>
-<div class="tline" id="tline"><div class="rail"><i class="fill"></i></div><div class="knob2" id="knob2" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="1" aria-valuemax="6"></div><div class="ticks" id="ticks"></div></div>
-</div>
-</div>
-</header>
-
-<style>
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(32px,4.5vw,64px) 0;border-top:1px solid var(--rule)}
-.proj:first-child{border-top:0;padding-top:0}
-@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
-.when{font:500 14px var(--f-d);color:var(--muted);margin:0 0 10px}
-.proj h2{margin-bottom:14px}
-.intro{margin:0;max-width:52ch}
-.notes{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 16px;font-size:15.5px;margin-top:18px}
-.notes b{font:500 14px var(--f-d);color:var(--muted);padding-top:1px}
-@media(max-width:600px){.notes{grid-template-columns:minmax(0,1fr);gap:2px}.notes b{margin-top:10px}}
-.stage{padding:clamp(14px,2.2vw,22px)}
-.stage .top,.lx .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--rule);font:500 14px var(--f-d);color:var(--muted)}
-.cap{min-height:3.2em;margin:14px 0 0;font-size:15px}
-.fake{font:500 13px var(--f-d);color:var(--muted);margin:12px 0 0}
-/* logistics assistant */
-.lx{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.lx .head h3{font-size:18px}.lx .sub{font:500 13px var(--f-d);color:var(--muted);margin:2px 0 0}
-.fo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
-.fo div{display:flex;flex-direction:column}.fo span{font:500 13px var(--f-d);color:var(--muted)}
-.fo b{font:400 14px var(--f-m);color:var(--ink)}.fo b.chg{color:var(--acc)}
-@media(max-width:600px){.fo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:14px}
-.lane .s{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.25}
-.lane .s i{display:block;height:8px;background:var(--paper-3);margin-bottom:7px;position:relative;overflow:hidden;border-radius:2px}
-.lane .s i::after{content:'';position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .6s ease-out}
-.lane .s.cur{color:var(--ink);font-weight:600}.lane .s.blk i::after{background:var(--err)}
-.lane .s em{display:block;font:400 11px var(--f-m);font-style:normal}
-@media(max-width:600px){.lane{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}}
-.evs{display:flex;flex-direction:column;font-size:13.5px;min-height:84px;margin-top:12px}
-.evs p{margin:0;padding:6px 0;border-bottom:1px solid var(--rule);animation:pop .35s ease-out}
-.evs p.w{color:var(--err)}.evs p.h{color:var(--muted)}
-.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.cmp td,.cmp th{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
-.cmp th{font:500 13px var(--f-d);color:var(--muted)}.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:right;white-space:nowrap;font-family:var(--f-m);font-size:13px}
-.cmp tr.pick td{background:var(--wash);color:var(--ink)}
-.talk{display:flex;flex-direction:column;gap:8px;min-height:180px;max-height:300px;overflow-y:auto;font-size:14.5px}
-.talk .bub{padding:8px 12px;max-width:92%;border-radius:6px;animation:pop .35s ease-out}
-.talk .bub.a{background:var(--paper-2);border:1px solid var(--rule)}
-.talk .bub.u{align-self:flex-end;background:var(--gr);color:var(--gr-ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{font:500 14px var(--f-d);text-align:left;min-height:40px;padding:6px 12px;border:1px solid var(--rule-2);border-radius:6px;background:var(--key);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 0 var(--key-edge)}
-.chips button:hover:not(:disabled){border-color:var(--acc)}.chips button:active{transform:translateY(2px);box-shadow:none}
-.chips button:disabled{opacity:.4;cursor:default;box-shadow:none}
-.lx2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
-@media(max-width:700px){.lx2{grid-template-columns:minmax(0,1fr)}}
-/* chat replay */
-.chat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
-@media(max-width:600px){.chat{grid-template-columns:minmax(0,1fr)}}
-.msgs{display:flex;flex-direction:column;gap:8px;min-height:300px;background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:12px}
-.bub{padding:8px 12px;max-width:88%;font-size:14px;border-radius:6px;animation:pop .35s ease-out}
-.bub.u{align-self:flex-end;background:var(--gr);color:var(--gr-ink)}
-.bub.a{background:var(--paper);border:1px solid var(--rule)}
-.side{display:flex;flex-direction:column;gap:10px}
-.log,.radar{background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:13.5px}
-.log{min-height:150px}.log h3,.radar h3{font-size:15px;margin-bottom:6px}
-.log p{margin:0;padding:5px 0;border-bottom:1px solid var(--rule);animation:pop .35s ease-out}
-.rr{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin-top:6px}
-.rr i{display:block;height:8px;background:var(--paper-3);border-radius:2px}
-.rr i b{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .8s}
-.rr span:last-child{text-align:right;font-family:var(--f-m);font-size:12.5px}
-/* order flow */
-.flow{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-top:6px}
-.flow::before,.flow::after{content:'';position:absolute;top:27px;left:8.3%;height:2px}
-.flow::before{right:8.3%;background:var(--rule-2)}
-.flow::after{width:83.4%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--acc);transition:transform .6s}
-.st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px}
-.st i{width:44px;height:44px;border-radius:8px;background:var(--key);border:1px solid var(--rule-2);box-shadow:0 2px 0 0 var(--key-edge);display:grid;place-items:center;transition:background .3s,transform .3s}
-.st i svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.st.done i{background:var(--gr);border-color:var(--gr)}.st.done i svg{stroke:var(--gr-ink)}
-.st.now i{background:var(--acc);border-color:var(--acc-edge);transform:translateY(-3px)}.st.now i svg{stroke:var(--acc-ink)}
-@media(max-width:600px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.flow::before,.flow::after{display:none}}
-.ticket{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
-.ticket span{border:1px solid var(--rule);border-radius:6px;background:var(--paper-2);padding:6px 10px}
-.ticket .ord{font-family:var(--f-m);font-size:13px}
-/* sap board */
-.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
-.ph{font:500 13px var(--f-d);text-align:center;color:var(--muted)}
-.ph i{display:block;height:8px;background:var(--paper-3);margin-bottom:7px;position:relative;overflow:hidden;border-radius:2px}
-.ph i::after{content:'';position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .5s}
-.ph.done i::after{transform:scaleX(1)}.ph.done{color:var(--ink)}
-@media(max-width:600px){.phases{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.col{background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:8px;min-height:190px}
-.col h3{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 8px}
-.tk{font-size:12.5px;line-height:1.35;background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:4px;padding:6px 8px;margin-bottom:6px;animation:pop .35s ease-out}
-.col.res .tk{border-left-color:var(--acc);color:var(--muted)}
-.rep{margin-top:12px;font-size:14.5px}
-</style>
-<section class="band" id="projects" style="border-top:1px solid var(--rule)">
-<div class="wrap">
-
-<article class="proj" id="p-ewm">
-<div>
-<p class="when">Portfolio project, 2026–2027</p>
-<h2>SAP EWM: process demos and warehouse case studies</h2>
-<p class="intro">One warehouse in S/4HANA EWM, end to end: ten process demos from inbound to goods issue, and six case studies that each solve a real warehouse problem with standard EWM and a Joule agent on top.</p>
-<div class="notes">
-<b>Demos</b><span>Each pairs a clickable simulation with a recording from the system. A new one goes live every few days.</span>
-<b>Case studies</b><span>Bin generation for a new distribution centre, cold-chain checks before goods issue, inventory accuracy, picking redesign, warehouse sizing and WMS selection.</span>
-<b>Joule twist</b><span>Every case study ends with an agent that proposes, and a person who approves.</span>
-</div>
-</div>
-<div class="cut stage">
-<div class="top"><span>What's inside</span><span>Fictional companies</span></div>
-<div class="notes" style="margin-top:0">
-<b>10 + 1</b><span>Process demos, plus a Joule agent prototype</span>
-<b>6</b><span>Warehouse case studies</span>
-<b>Stack</b><span>SAP S/4HANA, embedded EWM, Joule Studio</span>
-</div>
-<div class="acts"><a class="key p" href="ewm.html">Open the EWM demos</a><a class="key" href="ewm.html#cases">Case studies</a></div>
-</div>
-</article>
-
-<article class="proj" id="p-lx">
-<div>
-<p class="when">Concept project, 2026</p>
-<h2>SAP EWM and TM logistics assistant</h2>
-<p class="intro">A Joule-style copilot for one outbound load from Bochum to Hamburg. It works across the warehouse (EWM) and transport (TM), and changes the freight order when you ask.</p>
-<div class="notes">
-<b>Why</b><span>Built while preparing for the SAP TM certification, to practise how planning, tendering, picking and loading connect.</span>
-<b>Try it</b><span>Tender a carrier, release the wave, fix a stock shortage in a bin, then send the truck.</span>
-<b>Safeguard</b><span>Like my watch assistant, it won’t guess customs data; it hands the case to the export team.</span>
-</div>
-</div>
-<div class="cut stage">
-<div class="lx" id="lx">
-<div>
-<div class="head"><div><h3>Outbound load, Bochum to Hamburg</h3><p class="sub">Fictional data. Not an SAP product.</p></div><button class="replay" type="button" id="lxreset">Start over</button></div>
-<div class="fo">
-<div><span>Freight order</span><b>6100004711</b></div>
-<div><span>Delivery</span><b>80001234</b></div>
-<div><span>Wave</span><b data-k="wave"></b></div>
-<div><span>Carrier</span><b data-k="carrier"></b></div>
-<div><span>Pickup</span><b data-k="pickup"></b></div>
-<div><span>Load</span><b>18 pal, 9.6 t</b></div>
-</div>
-<div class="lane" aria-label="Process stages"></div>
-</div>
-<div class="lx2">
-<div><div class="evs" aria-live="polite"></div><table class="cmp" hidden><thead><tr><th>Carrier</th><th>Price</th><th>Pickup</th></tr></thead><tbody></tbody></table></div>
-<div><div class="talk" aria-live="polite"></div><div class="chips"></div></div>
-</div>
-</div>
-</div>
-</article>
-
-<article class="proj" id="p-ai">
-<div>
-<p class="when">Featured project, 2026</p>
-<h2>AI service assistant for a watch wholesaler</h2>
-<p class="intro">One assistant for end customers and retail partners, connected to product data and a returns dashboard. It answers what it can verify and hands over to a person when it can’t.</p>
-<div class="notes">
-<b>Problem</b><span>Customer service has to grow without losing speed or the personal touch.</span>
-<b>Design</b><span>Two tracks: customers (advice, order status, returns) and retailers (delivery status, spare parts, POS material).</span>
-<b>Safeguard</b><span>Missing product data is flagged, never guessed, and the case goes to the team with a summary.</span>
-<b>Result</b><span>A clickable German-language demo where every return updates the dashboard live.</span>
-</div>
-<p style="margin-top:22px"><a class="key p" href="demo.html">Try the live demo</a></p>
-</div>
-<div class="cut stage" id="c">
-<div class="top"><span>Replay of a demo conversation</span><button class="replay" type="button">Play again</button></div>
-<div class="chat">
-<div class="msgs" aria-live="polite"></div>
-<div class="side">
-<div class="log"><h3>What the assistant did</h3><div class="ev"></div></div>
-<div class="radar"><h3>Returns by reason</h3>
-<div class="rr"><span>Wrong size</span><i><b style="width:62%"></b></i><span>31</span></div>
-<div class="rr"><span>Strap / fit</span><i><b class="strap" style="width:40%"></b></i><span class="sn">20</span></div>
-<div class="rr"><span>Smartwatch app</span><i><b style="width:26%"></b></i><span>13</span></div>
-</div>
-</div>
-</div>
-<p class="fake">Personal portfolio project with fictional data. Not an official product of any company.</p>
-</div>
-</article>
-
-<article class="proj" id="p-bs">
-<div>
-<p class="when">Bandesoft, Essen, 2024–2025</p>
-<h2>Restaurant suite: from stalled to shipped</h2>
-<div class="notes">
-<b>Situation</b><span>Six connected apps on acquired, partly written code; no progress for 12 months.</span>
-<b>What I did</b><span>Reconstructed undocumented features with the original vendor, wrote clear requirements, prioritised with management and coordinated a remote team in Cameroon.</span>
-<b>Quality</b><span>Before every release I tested the full order flow end to end on phones and tablets, the same path the animation follows.</span>
-<b>Result</b><span>Full suite delivered in 3 months with 2–3 developers; restaurant clients onboarded, trained and taken live.</span>
-</div>
-</div>
-<div class="cut stage" id="f">
-<div class="top"><span>One order through all six apps</span><button class="replay" type="button">Play again</button></div>
-<div class="flow"></div>
-<p class="cap" aria-live="polite"></p>
-<div class="ticket"><span class="ord">Order #2041</span><span class="stat">Waiting</span></div>
-</div>
-</article>
-
-<article class="proj" id="p-sap">
-<div>
-<p class="when">KO Innovation Software Solutions, Chennai, 2019–2022</p>
-<h2>SAP support and implementation for clients in Dubai</h2>
-<div class="notes">
-<b>Support</b><span>Panasonic (SD, BI, MM): ran the issue tracker, followed up with consultants across time zones, sent weekly status reports with metrics.</span>
-<b>Implementation</b><span>Al-Anud: project charter and phase plan through UAT, cutover and go-live; blueprint sign-off; functional and technical specs.</span>
-<b>Result</b><span>Issues tracked to resolution and reported every week; documents signed off by the business.</span>
-</div>
-</div>
-<div class="cut stage" id="s">
-<div class="top"><span>Phase plan and weekly issue board</span><button class="replay" type="button">Play again</button></div>
-<div class="phases"></div>
-<div class="board">
-<div class="col" data-c="0"><h3>Open</h3></div>
-<div class="col" data-c="1"><h3>With consultant</h3></div>
-<div class="col res" data-c="2"><h3>Resolved</h3></div>
-</div>
-<p class="rep" aria-live="polite"></p>
-<p class="fake">Ticket titles are illustrative, not real client data.</p>
-</div>
-</article>
-
-</div>
 </section>
 
 <style>
-.xp{background:var(--paper-2);border-block:1px solid var(--rule)}
-.xp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
-@media(max-width:860px){.xp .grid{grid-template-columns:minmax(0,1fr)}}
-.tl .row{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.tl .row:first-child{padding-top:0}
-@media(max-width:600px){.tl .row{grid-template-columns:minmax(0,1fr);gap:2px}}
-.tl .d{font:400 13px var(--f-m);color:var(--muted);white-space:nowrap;padding-top:3px}
-.tl .row.now .d{color:var(--acc)}
-.tl b{color:var(--ink);font-weight:600}
-.tl p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 36px}
-.sk h3{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}.sk p{margin:0;font-size:15px}
-.sks{border-top:0}
+.route{background:var(--char);color:var(--on);padding:clamp(48px,6vw,96px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+.sh p{margin:8px 0 0;max-width:52ch}
+.route .sh p{color:var(--on2)}
+.road{position:relative;background:var(--char2);border:1px solid #2c2f35;border-radius:24px;padding:24px clamp(14px,2vw,28px) 8px;overflow:hidden}
+.road svg{width:100%;height:auto;display:block}
+.rscroll{overflow-x:auto;scrollbar-width:thin}.rscroll svg{min-width:720px}
+.road .lane{stroke:#3a3d44;stroke-width:14;fill:none;stroke-linecap:round}
+.road .dash{stroke:#5a5e66;stroke-width:1.5;fill:none;stroke-dasharray:8 10}
+.road .done{stroke:url(#rg);stroke-width:5;fill:none;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.stopg{cursor:pointer}.stopg circle{transition:r .2s}
+.stopg .o{fill:var(--char);stroke:#6b7079;stroke-width:2.5}.stopg.past .o{stroke:var(--peach)}
+.stopg.on .o{stroke:var(--orange);stroke-width:4;fill:#2a1a14}
+.stopg text{font:700 14px var(--fd);fill:#e9ebef}.stopg text.y{font:400 12px var(--fm);fill:#8b919b}
+.stopg:focus{outline:none}.stopg:focus-visible .o{stroke:#fff}
+.truck{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.sd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;border-top:1px solid #2c2f35;margin-top:10px;padding:20px 4px 16px}
+@media(max-width:760px){.sd{grid-template-columns:minmax(0,1fr)}}
+.sd .k{font:500 14px var(--fd);color:var(--peach)}
+.sd h3{font-size:26px;font-weight:800;margin:6px 0 4px;color:#fff}
+.sd .org{color:var(--on2)}
+.sd dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0}
+.sd dt{color:var(--on2);font:500 14px var(--fd)}.sd dd{margin:0}
+.sd .btn{margin-top:14px;min-height:40px}
 </style>
-<section class="band xp" id="experience">
-<div class="wrap grid">
-<h2>Experience</h2>
+<section class="route" id="route"><div class="wrap">
+<div class="sh"><div><h2>My route</h2><p>Six stops, from SAP projects in Chennai to SAP EWM now. Select a stop.</p></div></div>
+<div class="road">
+<div class="rscroll"><svg viewBox="0 0 1000 170" id="road" role="group" aria-label="Career route"></svg></div>
+<div class="sd" id="sd" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.trk{padding:clamp(48px,6vw,96px) 0}
+.trk .sh p{color:var(--ink2)}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats button{font:600 14px var(--fd);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer}
+.stats button b{font-weight:800;color:var(--ink);margin-left:4px}
+.stats button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.stats button[aria-pressed=true] b{color:var(--card)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media(max-width:960px){.dash{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font:700 17px var(--fd)}
+.ph small{font:500 13px var(--fb);color:var(--mute)}
+.ships{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+.ship{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 12px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.ship:hover{transform:translateY(-2px)}
+.ship[aria-pressed=true]{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,86,42,.15)}
+.ship .t{font:700 16px var(--fd)}
+.ship .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font:500 12px var(--fb);background:var(--chip);color:var(--ink2);padding:3px 8px;border-radius:999px}
+.ship .ft{grid-column:1/-1;font-size:13.5px;color:var(--ink2)}
+.ship .ft b{color:var(--ink);font-weight:600}
+.ship>svg{grid-row:1/3;grid-column:2;width:92px;height:46px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--fd);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-live{background:light-dark(#e3f5ee,#173229);color:light-dark(#11795a,#5fd3a6)}
+.s-done{background:light-dark(#eceef2,#2a2d33);color:light-dark(#4b5059,#c2c7cf)}
+.s-prog{background:light-dark(#e6eefc,#18264a);color:light-dark(#2457c9,#8fb2ff)}
+.s-plan{background:light-dark(#fdeee6,#3a2219);color:light-dark(#c2461d,#f3a27b)}
+.map{position:relative;border-radius:14px;overflow:hidden;background:light-dark(#f4f5f9,#16181c);min-height:600px;flex:1}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.map .st{fill:none;stroke:light-dark(#e2e4ea,#24272d);stroke-width:10}
+.map .st2{fill:none;stroke:light-dark(#eaecf1,#1f2227);stroke-width:4}
+.map .rt{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.map .rtg{fill:none;stroke:light-dark(#c9ced8,#3b3f46);stroke-width:4;stroke-dasharray:2 8;stroke-linecap:round}
+.map .lbl{font:600 12px var(--fd);fill:var(--ink2);paint-order:stroke;stroke:light-dark(#f4f5f9,#16181c);stroke-width:4px}
+.pop{position:absolute;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(20,22,26,.12);animation:up .35s ease both}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.pop .h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pop h3{font-size:17px}
+.pop .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin:12px 0}
+.pop .g span{display:block;font-size:12px;color:var(--mute)}.pop .g b{font:600 14px var(--fd)}
+@media(max-width:560px){.pop .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog{position:relative;height:4px;background:var(--line);border-radius:2px;margin:18px 6px 6px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px;transition:width .8s ease}
+.prog em{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:3px solid var(--blue);transition:left .8s ease}
+.pend{display:flex;justify-content:space-between;font:400 12px var(--fm);color:var(--mute)}
+.pop .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pop .more p{margin:0;font-size:14px;color:var(--ink2);flex:1 1 260px}
+.lk{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--card);font:600 14px var(--fd);text-decoration:none}
+.tbl{margin-top:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:42px;background:var(--card);flex:1 1 220px;max-width:340px}
+.search input{border:0;outline:0;background:none;font:16px var(--fb);color:var(--ink);width:100%}
+.search kbd{font:500 11px var(--fm);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{text-align:left;font:600 13px var(--fd);color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--orange)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:var(--chip)}
+tbody tr.sel{background:light-dark(#fff5f0,#2a1c16)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:12px 2px 0}
+</style>
+<section class="trk" id="tracker"><div class="wrap">
+<div class="sh"><div><h2>Project tracker</h2><p>Every project, case study and demo, tracked like a shipment: where it started, where it is going, and how far it has come.</p></div>
+<div class="stats" id="stats" role="group" aria-label="Filter by type"></div></div>
+<div class="dash">
+<div class="panel"><div class="ph">Active shipments <small id="cnt"></small></div><div class="ships" id="ships"></div></div>
+<div class="panel"><div class="ph">Route <small id="rtname"></small></div><div class="map" id="map"><svg id="mapsvg" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="pop" id="pop"></div></div></div>
+</div>
+<div class="panel tbl">
+<div class="ph">Track all work</div>
+<div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search projects, tags, status" aria-label="Search"><kbd>/</kbd></label><div class="stats" id="sf" role="group" aria-label="Filter by status"></div></div>
+<div class="scroll"><table><thead><tr><th><button data-s="id">ID</button></th><th><button data-s="title">Project</button></th><th><button data-s="type">Type</button></th><th>Tags</th><th><button data-s="date">Date</button></th><th>AI</th><th><button data-s="status">Status</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Case studies use fictional companies; demos are simulations for illustration, not SAP software. “Revisited” marks how I would add Joule or Claude to past work today.</p>
+</div>
+</div></section>
+
+<style>
+.xp{padding:clamp(48px,6vw,96px) 0;background:var(--card);border-block:1px solid var(--line)}
+.tl{display:grid;gap:12px}
+.tl article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.tl .d{font:500 13px var(--fm);color:var(--mute);padding-top:3px}
+.tl h3{font-size:19px}.tl .o{color:var(--ink2);font-size:15px}
+.tl p{margin:6px 0 0;font-size:15px}
+.tl .now{border-color:var(--orange)}
+@media(max-width:640px){.tl article{grid-template-columns:minmax(0,1fr)}}
+.sk{padding:clamp(48px,6vw,96px) 0}
+.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.skc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.skc h3{font-size:18px;margin-bottom:10px}
+.skc .row{display:flex;flex-wrap:wrap;gap:6px}
+.skc.hi{background:var(--char);color:var(--on);border-color:var(--char)}
+.skc.hi .tag{background:#2c2f35;color:#e2e5ea}
+</style>
+<section class="xp" id="experience"><div class="wrap">
+<div class="sh"><div><h2>Experience</h2></div></div>
 <div class="tl">
-<div class="row now"><span class="d">02/2026 – today</span><div><b>Project Assistant (volunteer)</b>, Wycliff Germany, Keyman project<p>Project administration for open-source keyboard software for minority languages.</p></div></div>
-<div class="row"><span class="d">05/2024 – 05/2025</span><div><b>Product Owner</b>, Bandesoft, Essen<p>Owned a six-app restaurant management suite: requirements, prioritisation, remote team, testing, client onboarding and go-live.</p></div></div>
-<div class="row"><span class="d">06/2022 – 04/2024</span><div><b>Relocation to Germany</b><p>Moved from India to Germany; German language courses.</p></div></div>
-<div class="row"><span class="d">04/2019 – 06/2022</span><div><b>Program Coordinator SAP</b>, KO Innovation Software Solutions, Chennai<p>SAP SD, MM and BI support and implementation for clients in Dubai: issue tracking, status reporting, UAT, cutover and go-live.</p></div></div>
-<div class="row"><span class="d">2017 – 2018</span><div><b>M.Sc. Information Technology Management</b>, Dallas Baptist University, USA</div></div>
-<div class="row"><span class="d">2011 – 2015</span><div><b>B.Tech. Electronics and Communication Engineering</b>, SRM University, Chennai</div></div>
+<article class="now"><span class="d">02/2026 – today</span><div><h3>Project Assistant (volunteer)</h3><span class="o">Wycliff Germany, Keyman project</span><p>Project administration for open-source keyboard software for minority languages.</p></div></article>
+<article><span class="d">05/2024 – 05/2025</span><div><h3>Product Owner</h3><span class="o">Bandesoft, Essen</span><p>Owned a six-app restaurant management suite: requirements, prioritisation, remote team, testing, client onboarding and go-live. Stalled for 12 months before; shipped in 3.</p></div></article>
+<article><span class="d">06/2022 – 04/2024</span><div><h3>Relocation to Germany</h3><span class="o">Bochum, NRW</span><p>Moved from India to Germany; German language courses to B2.</p></div></article>
+<article><span class="d">04/2019 – 06/2022</span><div><h3>Program Coordinator SAP</h3><span class="o">KO Innovation Software Solutions, Chennai</span><p>SAP SD, MM and BI support and implementation for clients in Dubai: issue tracking, status reporting, UAT, cutover and go-live.</p></div></article>
+<article><span class="d">2017 – 2018</span><div><h3>M.Sc. Information Technology Management</h3><span class="o">Dallas Baptist University, USA</span></div></article>
+<article><span class="d">2011 – 2015</span><div><h3>B.Tech. Electronics and Communication Engineering</h3><span class="o">SRM University, Chennai</span></div></article>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band" id="skills">
-<div class="wrap xp-grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px">
-<h2>Skills</h2>
-<div class="sk">
-<div><h3>SAP logistics</h3><p>SAP EWM (process demos, in training), SAP SD and MM (project coordination), SAP TM (in training), SAP Joule Studio (certified developer)</p></div>
-<div><h3>Product and delivery</h3><p>Product ownership, requirements analysis, prioritisation, release planning, vendor and remote team coordination</p></div>
-<div><h3>Testing and go-live</h3><p>End-to-end and cross-device testing, bug reporting, UAT, cutover, go-live support</p></div>
-<div><h3>Project coordination</h3><p>Project charter, issue tracking, status reporting, specifications, business sign-off</p></div>
-<div><h3>Client facing</h3><p>Stakeholder management, client onboarding, end-user training, device setup</p></div>
-<div><h3>Tools</h3><p>SAP S/4HANA, SAP BI, Excel, MS Office, Laravel-based web and mobile apps, POS systems</p></div>
+<section class="sk" id="skills"><div class="wrap">
+<div class="sh"><div><h2>Skills</h2></div></div>
+<div class="skg">
+<div class="skc hi"><h3>SAP logistics</h3><div class="row"><span class="tag">SAP EWM (in training)</span><span class="tag">SAP SD, MM (project coordination)</span><span class="tag">SAP TM (in training)</span><span class="tag">SAP Joule Studio (certified)</span></div></div>
+<div class="skc"><h3>Product and delivery</h3><div class="row"><span class="tag">Product ownership</span><span class="tag">Requirements analysis</span><span class="tag">Prioritisation</span><span class="tag">Release planning</span><span class="tag">Remote team coordination</span></div></div>
+<div class="skc"><h3>Testing and go-live</h3><div class="row"><span class="tag">End-to-end testing</span><span class="tag">UAT</span><span class="tag">Cutover</span><span class="tag">Go-live support</span></div></div>
+<div class="skc"><h3>Project coordination</h3><div class="row"><span class="tag">Project charter</span><span class="tag">Issue tracking</span><span class="tag">Status reporting</span><span class="tag">Specifications</span><span class="tag">Business sign-off</span></div></div>
+<div class="skc"><h3>Client facing</h3><div class="row"><span class="tag">Stakeholder management</span><span class="tag">Client onboarding</span><span class="tag">End-user training</span></div></div>
+<div class="skc"><h3>Languages and tools</h3><div class="row"><span class="tag">English fluent</span><span class="tag">German B2</span><span class="tag">SAP S/4HANA</span><span class="tag">SAP BI</span><span class="tag">Excel</span></div></div>
 </div>
-</div>
-</section>
-<style>@media(max-width:860px){.xp-grid{grid-template-columns:minmax(0,1fr)!important}}</style>
+</div></section>
 
 <style>
-.contact{background:var(--gr);color:var(--gr-ink)}
-.contact h2{color:var(--gr-ink);font-size:clamp(36px,5vw,60px)}
-.contact p{max-width:56ch;color:var(--gr-muted);margin:14px 0 0}
-.contact .row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:24px;padding-top:16px;border-top:1px solid var(--gr-2);font-size:17px}
-.contact .mono{color:var(--acc-2)}
-.contact a{color:var(--gr-ink);text-decoration-color:var(--gr-muted)}.contact a:hover{text-decoration-color:var(--acc-2)}
+.ct{background:var(--char);color:var(--on);position:relative;overflow:hidden;padding:clamp(56px,7vw,110px) 0}
+.ct .bars{opacity:.35}
+.ct .wrap{position:relative;z-index:1}
+.ct h2{font-size:clamp(38px,6vw,72px);font-weight:800;color:#fff}
+.ct p{color:#c9cdd4;max-width:56ch;font-size:18px;margin:16px 0 0}
+.ct .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ct .mono{font:500 15px var(--fm);color:var(--peach);align-self:center}
+.me{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me figure{margin:0;padding:4px;border-radius:28px;background:var(--grad)}
+.me img{display:block;width:100%;height:auto;border-radius:24px;filter:saturate(.95)}
+@media(max-width:700px){.me{grid-template-columns:minmax(0,1fr)}.me figure{max-width:220px}}
+.foot{color:#80858e;font-size:13px;margin-top:48px;border-top:1px solid #2c2f35;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
-<footer class="band contact" id="contact">
+<footer class="ct" id="contact">
+<div class="bars" aria-hidden="true"></div>
 <div class="wrap">
-<h2>Let’s talk</h2>
-<p>Open to SAP EWM and SAP logistics consultant roles in Germany, including junior and implementation support positions. Available immediately.</p>
-<div class="row">
-<span class="mono">sandhya.a.ravindran@gmail.com</span>
-<a href="https://www.linkedin.com/in/sandhya-ravindran">linkedin.com/in/sandhya-ravindran</a>
-<span>Bochum, Germany</span>
-</div>
+<div class="me"><figure><img src="photo.jpg" alt="Sandhya Ravindran" width="445" height="530"></figure><div>
+<h2>Let’s move something.</h2>
+<p>Open to SAP EWM and SAP logistics consultant roles in Germany, including junior and implementation support positions. Based in Bochum, open to relocation and travel. Available immediately.</p>
+<div class="row"><a class="btn o" href="https://www.linkedin.com/in/sandhya-ravindran">Message me on LinkedIn</a><span class="mono">sandhya.a.ravindran@gmail.com</span></div>
+</div></div>
+<div class="foot"><span>Sandhya Ravindran · Bochum, Germany</span><span>Work permit valid for Germany</span></div>
 </div>
 </footer>
 
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function player(root,n,render,gap){
-  let timer=null;
-  const play=()=>{clearTimeout(timer);if(reduce){render(n);return}let k=0;render(0);const tick=()=>{k++;render(k);if(k<n)timer=setTimeout(tick,gap)};timer=setTimeout(tick,500)};
-  root.querySelector('.replay').addEventListener('click',play);
-  render(reduce?n:0);
-  return play;
-}
-const plays=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* logistics assistant (EWM + TM) */
-const lx=document.getElementById('lx'),lane=lx.querySelector('.lane'),evs=lx.querySelector('.evs'),talk=lx.querySelector('.talk'),chipsEl=lx.querySelector('.chips'),cmp=lx.querySelector('.cmp');
-const stg=[['Order','SD'],['Planning','TM'],['Tendering','TM'],['Picking','EWM'],['Packing','EWM'],['Loading','EWM + TM'],['In transit','TM']];
-lane.innerHTML=stg.map(x=>`<div class="s"><i></i>${x[0]}<em>${x[1]}</em></div>`).join('');
-const sEls=[...lane.children];
-const lxSteps=[
- {id:'t',q:'Find the cheapest carrier for tomorrow',a:'Three carriers have a rate for this lane. Rhein Logistik is cheapest and can collect tomorrow at 14:00. I sent the tender and they accepted.',
-  set:{f:[1,1,1,0,0,0,0],cur:3,carrier:'Rhein Logistik',pickup:'Tomorrow 14:00',cmp:true},ev:[['','TM: freight order tendered to 3 carriers'],['','TM: Rhein Logistik accepted at €412']]},
- {id:'w',need:'t',q:'Release the wave for this delivery',a:'Wave 2048 is released with 18 pick tasks. Picking has started, but 2 tasks are stuck.',
-  set:{f:[1,1,1,.7,0,0,0],cur:3,blk:3,wave:'2048, released'},ev:[['','EWM: wave 2048 released, 18 warehouse tasks'],['w','EWM: picking stopped at 70%, 2 tasks open']]},
- {id:'l',need:'w',q:'Why is picking stuck at 70%?',a:'Bin 02-14-B is 6 cartons short. Reserve bin 05-03-A holds 40 of the same product. I can create a replenishment task for you.',
-  set:{},ev:[['w','EWM: bin 02-14-B short by 6 cartons']]},
- {id:'r',need:'l',q:'Create the replenishment task',a:'Warehouse task 4000123 is created and confirmed. Picking is complete, packing is done and loading has started at door 3.',
-  set:{f:[1,1,1,1,1,.5,0],cur:5,blk:-1},ev:[['','EWM: replenishment task 4000123 confirmed'],['','EWM: 18 pallets packed, loading at door 3']]},
- {id:'d',need:'r',q:'Has the truck left?',a:'Yes. Loading was confirmed and the truck left DC Bochum at 14:22. Expected in Hamburg at 18:40.',
-  set:{f:[1,1,1,1,1,1,.3],cur:6,pickup:'Left 14:22'},ev:[['','TM: departure 14:22, ETA Hamburg 18:40']]},
- {id:'c',q:'Which customs documents are missing?',a:'I don’t have verified export data for this load, so I won’t guess. I handed it to the export team with a summary of the freight order.',
-  set:{},ev:[['h','Handover: ticket to export team with summary']]}
-];
-const init={f:[1,1,0,0,0,0,0],cur:2,blk:-1,wave:'Not released',carrier:'Not assigned',pickup:'Open',cmp:false};
-let st,done,log;
-function paint(changed){
-  sEls.forEach((el,i)=>{el.querySelector('i').style.setProperty('--f',st.f[i]);el.classList.toggle('cur',i===st.cur);el.classList.toggle('blk',i===st.blk)});
-  lx.querySelectorAll('[data-k]').forEach(b=>{b.textContent=st[b.dataset.k];b.classList.toggle('chg',changed.includes(b.dataset.k))});
-  cmp.hidden=!st.cmp;
-  cmp.tBodies[0].innerHTML=[['Rhein Logistik','€412','14:00',1],['Nordfracht','€455','16:30'],['Westkurier','€489','09:00 day after']].map(r=>`<tr class="${r[3]?'pick':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-  evs.innerHTML=log.length?log.slice(-4).map(e=>`<p class="${e[0]}">${e[1]}</p>`).join(''):'<p class="h">No events yet. Freight order planned, waiting for a carrier.</p>';
-  chipsEl.innerHTML=lxSteps.filter(s=>!done.has(s.id)).map(s=>`<button type="button" data-id="${s.id}" ${s.need&&!done.has(s.need)?'disabled':''}>${s.q}</button>`).join('');
-}
-function bub(cls,txt){const d=document.createElement('div');d.className='bub '+cls;d.textContent=txt;talk.appendChild(d);talk.scrollTop=talk.scrollHeight}
-function reset(){st={...init,f:[...init.f]};done=new Set();log=[];talk.innerHTML='';bub('a','Hi, I can check deliveries, waves and freight orders for this load. Pick a question below.');paint([])}
-chipsEl.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;
-  const s=lxSteps.find(x=>x.id===b.dataset.id);done.add(s.id);
-  bub('u',s.q);chipsEl.querySelectorAll('button').forEach(x=>x.disabled=true);
-  setTimeout(()=>{bub('a',s.a);Object.assign(st,s.set);log.push(...s.ev);paint(Object.keys(s.set))},reduce?0:600);
-});
-document.getElementById('lxreset').addEventListener('click',reset);
-reset();
-/* AI chat */
-const c=document.getElementById('c'),msgs=c.querySelector('.msgs'),ev=c.querySelector('.ev'),strap=c.querySelector('.strap'),sn=c.querySelector('.sn');
-const convo=[
- ['u','Wo ist meine Bestellung 10482?'],
- ['a','Ihre Bestellung ist unterwegs und kommt morgen an.','Order status answered from shop data'],
- ['u','Wie hoch ist das Gehäuse der Sport Chronograph 44?'],
- ['a','Dafür habe ich keinen geprüften Wert, ich rate nicht. Ich übergebe an das Service-Team.','Data gap flagged in product data; ticket with summary sent to the team'],
- ['u','Das Armband ist zu groß, ich möchte die Uhr zurückgeben.'],
- ['a','Retoure ist angelegt. Das Rücksende-Etikett kommt per E-Mail.','Return logged as "Strap / fit"; dashboard updated']
-];
-plays.push([c,player(c,convo.length,k=>{
-  const shown=convo.slice(0,k);
-  msgs.innerHTML=shown.map(m=>`<div class="bub ${m[0]}">${m[1]}</div>`).join('');
-  ev.innerHTML=shown.filter(m=>m[2]).map(m=>`<p>${m[2]}</p>`).join('')||'<span class="soft">Waiting for the first question…</span>';
-  const r=k>=6;strap.style.width=r?'42%':'40%';sn.textContent=r?'21':'20';
-},1300)]);
+/* hero yard: stacked containers */
+const yard=document.getElementById('yard');
+const cols=[['#2f7480','#28646e'],['#e8562a','#c9461f'],['#c9a08a','#b08671'],['#3a3d44','#2c2f35'],['#f3a27b','#d98a64']];
+const ct=(x,y,w,c,i,lab)=>{let r='';for(let k=1;k<w/10;k++)r+=`<rect x="${x+k*10}" y="${y+6}" width="3" height="40" fill="${c[1]}"/>`;
+return `<g class="box" style="animation-delay:${i*.12}s"><rect x="${x}" y="${y}" width="${w}" height="52" rx="3" fill="${c[0]}"/>${r}<rect x="${x}" y="${y}" width="${w}" height="5" fill="rgba(255,255,255,.18)"/>${lab?`<text x="${x+14}" y="${y+33}" font-family="JetBrains Mono,monospace" font-size="13" fill="#fff" opacity=".9">${lab}</text>`:''}</g>`};
+let ys='<ellipse cx="260" cy="430" rx="250" ry="14" fill="rgba(0,0,0,.35)"/>';
+const L=[[40,370,200,0,'SR-EWM 01'],[250,370,220,1,'SR-SD 19'],[70,314,220,2,''],[300,314,170,3,'SR-MM 22'],[30,258,180,4,''],[220,258,250,0,'SR-JOULE'],[120,202,230,1,''],[360,202,120,2,''],[180,146,190,3,'SR-TM']];
+L.forEach((b,i)=>ys+=ct(b[0],b[1],b[2],cols[b[3]],i,b[4]));
+ys+=`<g class="box" style="animation-delay:1.2s"><rect x="250" y="20" width="6" height="126" fill="#6b7079"/><rect x="150" y="18" width="200" height="8" rx="2" fill="#8b919b"/><path d="M276 26v40" stroke="#8b919b" stroke-width="2"/><rect x="262" y="66" width="28" height="10" rx="2" fill="#e8562a"/></g>`;
+yard.innerHTML=ys;
 
-/* order flow */
-const f=document.getElementById('f'),flow=f.querySelector('.flow'),cap=f.querySelector('.cap'),stat=f.querySelector('.stat');
-const ic={qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2"/>',pos:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',kit:'<path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM3 11h18M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',wai:'<path d="M4 16h16M6 16a6 6 0 0 1 12 0M12 8V6M3 19h18"/>',drv:'<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l3-4h7v9M13 9h4l4 4v4h-2"/>',adm:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-const steps=[
- ['qr','QR ordering','A guest scans the table QR code and orders from the menu on their phone.','Placed by guest'],
- ['pos','POS','The order lands at the till; staff can edit, split or take payment.','Received at POS'],
- ['kit','Kitchen display','The kitchen screen shows the dishes in order of arrival and marks them ready.','Being prepared'],
- ['wai','Waiter app','The waiter is notified and brings the food to the right table.','Served at table 7'],
- ['drv','Driver app','Delivery orders go the same way, then to a driver with the address and route.','Delivery orders: out with driver'],
- ['adm','Admin','Sales, items and times appear in the restaurant’s reports.','Closed and reported']
-];
-flow.innerHTML=steps.map(s=>`<div class="st"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic[s[0]]}</svg></i><span>${s[1]}</span></div>`).join('');
-const sts=[...flow.children];
-plays.push([f,player(f,steps.length,k=>{
-  sts.forEach((el,i)=>{el.classList.toggle('done',i<k-1);el.classList.toggle('now',i===k-1)});
-  flow.style.setProperty('--p',k<=1?0:(k-1)/5);
-  cap.textContent=k?steps[k-1][2]:'Press play or scroll here to follow one order.';
-  stat.textContent=k?steps[k-1][3]:'Waiting';
-},1500)]);
+/* KPI count-up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n;io.unobserve(el);if(reduce){el.textContent=n;return}let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
 
-/* SAP */
-const s=document.getElementById('s'),phEl=s.querySelector('.phases'),cols=[...s.querySelectorAll('.col')],rep=s.querySelector('.rep');
-const phases=['Charter','Blueprint','Specs','UAT','Cutover','Go-live'];
-phEl.innerHTML=phases.map(p=>`<div class="ph"><i></i>${p}</div>`).join('');
-const phs=[...phEl.children];
-const tix=['SD: pricing condition missing on order','MM: goods receipt not posting','BI: weekly sales report empty','SD: delivery block not released','MM: vendor master duplicate'];
-plays.push([s,player(s,6,k=>{
-  phs.forEach((p,i)=>p.classList.toggle('done',i<k));
-  cols.forEach(col=>col.querySelectorAll('.tk').forEach(t=>t.remove()));
-  let done=0;
-  tix.forEach((t,i)=>{const st=Math.max(0,Math.min(2,k-i));if(st===2)done++;const d=document.createElement('div');d.className='tk';d.textContent=t;cols[st].appendChild(d)});
-  rep.textContent=`Week ${k+1} status report: ${done} of ${tix.length} issues resolved, phase ${k?phases[k-1]:'not started'}.`;
-},1400)]);
-
-/* play each once when it scrolls into view */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=plays.find(x=>x[0]===e.target);if(p)p[1]();io.unobserve(e.target)}}),{threshold:.4});
-plays.forEach(p=>io.observe(p[0]));
-}
-</script>
-<script>
-{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ic={ok:'<path d="M5 12l5 5 9-10"/>',run:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'};
+/* route */
 const stops=[
- {name:'Chennai',yr:'2019–2022',k:'KO Innovation Software Solutions',h:'Program Coordinator SAP',st:['ok','Completed'],dl:[['Clients','Panasonic, Al-Anud (Dubai)'],['Modules','SD, MM, BI'],['Did','Issue tracker, weekly status reports, phase plan through UAT and go-live'],['EWM link','The sales and purchasing processes that feed the warehouse']],go:'#p-sap'},
- {name:'Germany',yr:'2022–2024',k:'Relocation',h:'Moved from India to Germany',st:['ok','Completed'],dl:[['Language','German courses, now B2'],['Base','Bochum, NRW'],['Work permit','Valid for Germany']],go:'#experience'},
- {name:'Essen',yr:'2024–2025',k:'Bandesoft',h:'Product Owner, restaurant suite',st:['ok','Shipped'],dl:[['Before','Stalled for 12 months'],['After','Shipped in 3 months'],['Scope','Six apps, 2–3 remote developers, clients taken live'],['Consultant skill','Requirements, testing and go-live, the cycle of every rollout']],go:'#p-bs'},
- {name:'Keyman',yr:'2026',k:'Wycliff Germany',h:'Project Assistant (volunteer)',st:['run','Ongoing'],dl:[['Since','02/2026'],['Product','Open-source keyboards for minority languages']],go:'#experience'},
- {name:'AI assistant',yr:'2026',k:'Portfolio project',h:'AI service assistant concept',st:['ok','Live demo'],dl:[['For','Watch and jewellery wholesaler'],['Design','Customer and retailer tracks, handover when data is missing']],go:'#p-ai'},
- {name:'SAP EWM',yr:'now',k:'Next stop',h:'SAP EWM process demos and warehouse case studies',st:['run','In progress'],dl:[['Certified','SAP Certified Joule Studio Developer'],['Building','10 EWM process demos and 6 warehouse case studies, each with a Joule agent'],['Also','Preparing SAP TM certification (C_S4TM)']],go:'ewm.html'}
+ {name:'Chennai',yr:'2019–2022',k:'KO Innovation Software Solutions',h:'Program Coordinator SAP',dl:[['Clients','Panasonic, Al-Anud (Dubai)'],['Modules','SD, MM, BI'],['Did','Issue tracker, weekly status reports, phase plan through UAT and go-live'],['EWM link','The sales and purchasing processes that feed the warehouse'],['Revisited','A Joule agent that triages tickets and drafts the weekly report']],go:'SAP'},
+ {name:'Germany',yr:'2022–2024',k:'Relocation',h:'Moved from India to Germany',dl:[['Language','German courses, now B2'],['Base','Bochum, NRW'],['Work permit','Valid for Germany']]},
+ {name:'Essen',yr:'2024–2025',k:'Bandesoft',h:'Product Owner, restaurant suite',dl:[['Before','Stalled for 12 months'],['After','Shipped in 3 months'],['Scope','Six apps, 2–3 remote developers, clients taken live'],['Consultant skill','Requirements, testing and go-live, the cycle of every rollout'],['Revisited','A Claude assistant that turns feedback into backlog items']],go:'BS'},
+ {name:'Keyman',yr:'2026',k:'Wycliff Germany',h:'Project Assistant (volunteer)',dl:[['Since','02/2026'],['Product','Open-source keyboards for minority languages']]},
+ {name:'AI assistant',yr:'2026',k:'Portfolio project',h:'AI service assistant concept',dl:[['For','Watch and jewellery wholesaler'],['Design','Customer and retailer tracks, handover when data is missing']],go:'AI'},
+ {name:'SAP EWM',yr:'now',k:'Next stop',h:'SAP EWM process demos and case studies',dl:[['Certified','SAP Certified Joule Studio Developer'],['Building','11 EWM demos and 6 warehouse case studies, each with a Joule agent'],['Also','Preparing SAP TM certification (C_S4TM)']],go:'EWM'}
 ];
-const N=stops.length,track=document.getElementById('track'),ticks=document.getElementById('ticks'),knob=document.getElementById('knob2'),tline=document.getElementById('tline'),fill=tline.querySelector('.fill'),playB=document.getElementById('cplay');
-track.innerHTML=stops.map((s,i)=>`<article class="card" role="group" aria-roledescription="slide" aria-label="${i+1} of ${N}: ${s.name}">
-<div><span class="n">Stop ${i+1} of ${N}</span><p class="place">${s.name}</p><span class="yr">${s.yr}</span></div>
-<div><h3>${s.h}</h3><p class="org">${s.k}</p><span class="ss"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[s.st[0]]}</svg>${s.st[1]}</span>
-<dl>${s.dl.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>
-<a class="key" href="${s.go}">${s.go==='#experience'?'See experience':s.go.endsWith('.html')?'Open the EWM demos':'Open the case study'}</a></div></article>`).join('');
-ticks.innerHTML=stops.map((s,i)=>`<button type="button" data-i="${i}">${''}<i></i>${s.name}<span>${s.yr}</span></button>`).join('');
-const tb=[...ticks.children];
-let cur=0,timer=null,playing=!reduce,lock=false;
-function xFor(i){const r=tline.getBoundingClientRect();const b=tb[i].getBoundingClientRect();return b.left+b.width/2-r.left}
-function mark(i){cur=i;tb.forEach((b,j)=>{b.classList.toggle('past',j<=i);b.setAttribute('aria-current',j===i)});fill.parentNode.style.setProperty('--p',i/(N-1));knob.style.setProperty('--x',xFor(i)+'px');knob.setAttribute('aria-valuenow',i+1);knob.setAttribute('aria-valuetext',stops[i].name+', '+stops[i].yr)}
-function go(i,smooth=true){i=(i+N)%N;mark(i);lock=true;track.scrollTo({left:i*track.clientWidth,behavior:smooth&&!reduce?'smooth':'auto'});clearTimeout(go.t);go.t=setTimeout(()=>lock=false,700)}
-track.addEventListener('scroll',()=>{if(lock)return;clearTimeout(track.t);track.t=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur)mark(i)},90)});
-function tick(){if(playing&&!hold)go(cur+1)}
-let hold=false;
-function setPlay(p){playing=p;playB.textContent=p?'Pause':'Play';playB.setAttribute('aria-pressed',p);clearInterval(timer);if(p)timer=setInterval(tick,5000)}
-playB.addEventListener('click',()=>setPlay(!playing));
-document.getElementById('cprev').addEventListener('click',()=>{setPlay(false);go(cur-1)});
-document.getElementById('cnext').addEventListener('click',()=>{setPlay(false);go(cur+1)});
-ticks.addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPlay(false);go(+b.dataset.i)}});
-const car=document.getElementById('car');
-car.addEventListener('pointerenter',()=>hold=true);car.addEventListener('pointerleave',()=>hold=false);
-car.addEventListener('focusin',()=>hold=true);car.addEventListener('focusout',()=>hold=false);
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setPlay(false);go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();setPlay(false);go(cur-1)}});
-knob.addEventListener('keydown',e=>{const m={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(m){e.preventDefault();setPlay(false);go(Math.max(0,Math.min(N-1,cur+m)))}if(e.key==='Home'){e.preventDefault();setPlay(false);go(0)}if(e.key==='End'){e.preventDefault();setPlay(false);go(N-1)}});
-function nearest(x){let bi=0,bd=1e9;tb.forEach((b,i)=>{const d=Math.abs(xFor(i)-x);if(d<bd){bd=d;bi=i}});return bi}
-knob.addEventListener('pointerdown',e=>{setPlay(false);knob.setPointerCapture(e.pointerId);knob.classList.add('drag')});
-knob.addEventListener('pointermove',e=>{if(!knob.hasPointerCapture(e.pointerId))return;const r=tline.getBoundingClientRect();const x=Math.max(xFor(0),Math.min(xFor(N-1),e.clientX-r.left));knob.style.setProperty('--x',x+'px');const i=nearest(x);if(i!==cur)go(i)});
-const up=e=>{if(knob.classList.contains('drag')){knob.classList.remove('drag');mark(cur)}};
-knob.addEventListener('pointerup',up);knob.addEventListener('pointercancel',up);
-new ResizeObserver(()=>{mark(cur);track.scrollTo({left:cur*track.clientWidth,behavior:'auto'})}).observe(track);
-let seen=false;new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!seen){seen=true}hold=!v||car.matches(':hover')}).observe(car);
-mark(0);setPlay(playing);
+const road=document.getElementById('road');
+const px=i=>70+i*172,pyv=i=>i%2?58:110;
+const path='M'+stops.map((s,i)=>`${px(i)} ${pyv(i)}`).join(' L');
+let rs=`<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2f7480"/><stop offset=".6" stop-color="#f3a27b"/><stop offset="1" stop-color="#e8562a"/></linearGradient></defs><path class="lane" d="${path}"/><path class="dash" d="${path}"/><path class="done" id="done" d="${path}"/>`;
+stops.forEach((s,i)=>{const up=i%2;rs+=`<g class="stopg" tabindex="0" role="button" data-i="${i}" aria-label="${esc(s.name+', '+s.yr)}"><circle class="o" cx="${px(i)}" cy="${pyv(i)}" r="12"/><text x="${px(i)}" y="${up?pyv(i)-26:pyv(i)+36}" text-anchor="middle">${esc(s.name)}</text><text class="y" x="${px(i)}" y="${up?pyv(i)-44:pyv(i)+52}" text-anchor="middle">${esc(s.yr)}</text></g>`});
+rs+=`<g class="truck" id="truck"><g transform="translate(-22,-34)"><rect x="0" y="6" width="30" height="18" rx="3" fill="#eef0f3"/><rect x="2" y="9" width="26" height="3" fill="#e8562a"/><path d="M30 10h8l6 7v7H30z" fill="#e8562a"/><rect x="33" y="12" width="6" height="5" rx="1" fill="#7fb7c0"/><circle cx="9" cy="26" r="4" fill="#17181b" stroke="#eef0f3" stroke-width="2"/><circle cx="36" cy="26" r="4" fill="#17181b" stroke="#eef0f3" stroke-width="2"/></g></g>`;
+road.innerHTML=rs;
+const done=document.getElementById('done'),len=done.getTotalLength();
+done.style.strokeDasharray=len;
+const seg=[0];for(let i=1;i<stops.length;i++)seg.push(seg[i-1]+Math.hypot(px(i)-px(i-1),pyv(i)-pyv(i-1)));
+const sd=document.getElementById('sd');let cur=0,timer;
+const pick=i=>{cur=i;done.style.strokeDashoffset=len-seg[i];document.getElementById('truck').style.transform=`translate(${px(i)}px,${pyv(i)}px)`;
+ road.querySelectorAll('.stopg').forEach((g,j)=>{g.classList.toggle('on',j===i);g.classList.toggle('past',j<i)});
+ const s=stops[i];sd.innerHTML=`<div><span class="k">Stop ${i+1} of ${stops.length} · ${esc(s.yr)}</span><h3>${esc(s.h)}</h3><span class="org">${esc(s.k)}</span>${s.go?`<div><a class="btn o" href="#tracker" data-go="${s.go}">Open in the tracker</a></div>`:''}</div><dl>${s.dl.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`};
+road.addEventListener('click',e=>{const g=e.target.closest('.stopg');if(g){clearInterval(timer);pick(+g.dataset.i)}});
+road.addEventListener('keydown',e=>{const g=e.target.closest('.stopg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();clearInterval(timer);pick(+g.dataset.i)}});
+sd.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)select(a.dataset.go)});
+pick(0);
+if(!reduce){const ro=new IntersectionObserver(es=>{if(es[0].isIntersecting){ro.disconnect();timer=setInterval(()=>{if(cur>=stops.length-1){clearInterval(timer);return}pick(cur+1)},2200)}},{threshold:.5});ro.observe(road)}
+
+/* tracker data */
+const D='SAP EWM';
+const items=[
+ {id:'EWM',type:'Project',title:'SAP EWM process demos',org:'Portfolio programme',tags:['EWM','S/4HANA','Joule'],from:'One warehouse',to:'11 live demos',status:'In progress',date:'2026-12',stages:['Structure','Putaway','Inbound','Waves','Picking','Packing','Inventory','Monitor'],at:1,sum:'One warehouse in SAP S/4HANA EWM, end to end. Each process gets a clickable simulation and a recording from the system.',link:['ewm.html','Open the demo page']},
+ {id:'LX',type:'Project',title:'SAP EWM and TM logistics assistant',org:'Concept project',tags:['EWM','TM','Joule'],from:'Freight order',to:'Truck departed',status:'Live',date:'2026-10',stages:['Tender','Wave','Picking','Replenish','Load','Depart'],at:5,sum:'A Joule-style copilot for one outbound load from Bochum to Hamburg, across warehouse and transport. It won’t guess customs data.',link:['archive.html#p-lx','Play the replay']},
+ {id:'AI',type:'Project',title:'AI service assistant for a watch wholesaler',org:'Portfolio project',tags:['AI','Service','Retail'],from:'Customer question',to:'Verified answer or handover',status:'Live',date:'2026-09',stages:['Ask','Check data','Answer','Hand over'],at:3,sum:'One assistant for end customers and retail partners, connected to product data and a returns dashboard.',link:['demo.html','Open the live demo']},
+ {id:'BS',type:'Project',title:'Restaurant suite: from stalled to shipped',org:'Bandesoft, Essen',tags:['Product Owner','SaaS','Go-live'],from:'Stalled 12 months',to:'Shipped in 3',status:'Completed',date:'2025-05',stages:['Reconstruct','Requirements','Build','Test','Onboard','Go-live'],at:5,sum:'Six connected apps on acquired code; requirements, prioritisation, a remote team in Cameroon, end-to-end testing and client go-live.',link:['archive.html#p-bs','Play the replay']},
+ {id:'SAP',type:'Project',title:'SAP support and implementation, Dubai',org:'KO Innovation, Chennai',tags:['SD','MM','BI'],from:'Charter',to:'Go-live',status:'Completed',date:'2022-06',stages:['Charter','Blueprint','Specs','UAT','Cutover','Go-live'],at:5,sum:'Panasonic support and the Al-Anud implementation: issue tracker, weekly status reports, phase plan through UAT, cutover and go-live.',link:['archive.html#p-sap','Play the replay']},
+ {id:'CS-01',type:'Case study',title:'From layout drawing to EWM bins',org:'Veterinary wholesaler (fictional)',tags:['EWM','Bins','Joule'],from:'Layout drawing',to:'Bin master data',status:'In progress',date:'2027-01',stages:['Layout','Bin logic','Generator','Joule agent','Upload'],at:1,sum:'A new DC for 14,000+ articles. A bin generator turns aisles, bays and levels into a bin list; a Joule agent drafts it from plain words.'},
+ {id:'CS-02',type:'Case study',title:'Cold-chain compliance before goods issue',org:'Pharma wholesaler (fictional)',tags:['EWM','Cold chain','Joule'],from:'Outbound delivery',to:'Compliant goods issue',status:'Planned',date:'2027-01',stages:['Storage','Packaging','Carrier','Agent check','Goods issue'],at:0,sum:'Check cold storage, packaging and carrier before goods issue; an agent flags at-risk deliveries before cut-off.'},
+ {id:'CS-03',type:'Case study',title:'Turning around inventory accuracy',org:'Distributor after carve-out (fictional)',tags:['EWM','Inventory','Joule'],from:'Mismatched stock',to:'Counted and corrected',status:'Planned',date:'2027-02',stages:['Data','ABC/XYZ','Dashboard','Agent','Count'],at:0,sum:'An inventory health dashboard on SD/MM/EWM data; an agent ranks which bins to count this week.'},
+ {id:'CS-04',type:'Case study',title:'Redesigning picking and outbound',org:'Kitchen-systems maker (fictional)',tags:['EWM','Waves','Joule'],from:'Long walks, late trucks',to:'On-time trucks',status:'Planned',date:'2027-02',stages:['Baseline','Simulate','Compare','Agent','Decide'],at:0,sum:'A picking simulator comparing single-order, wave and zone picking; an agent proposes tomorrow’s wave release times.'},
+ {id:'CS-05',type:'Case study',title:'Designing a warehouse for a new product range',org:'Lab-supplies producer (fictional)',tags:['EWM','Sizing','Joule'],from:'2,400 new articles',to:'Racks and storage types',status:'Planned',date:'2027-03',stages:['Articles','Sizing','Layout','Agent','EWM mapping'],at:0,sum:'A rack-sizing calculator; an agent proposes a storage type per product for a planner to approve.'},
+ {id:'CS-06',type:'Case study',title:'Choosing a warehouse management system',org:'Research organisation (fictional)',tags:['EWM','Selection','Joule'],from:'Workshop notes',to:'Recommendation',status:'Planned',date:'2027-03',stages:['Requirements','Weights','Scores','Agent','Decision'],at:0,sum:'A weighted selection scorecard; an agent turns workshop notes into requirements and flags gaps against standard EWM.'}
+];
+const demos=[['Structure','How a warehouse is modelled','2026-12-16'],['Products','Products and bins','2026-12-18'],['Putaway','Where putaway goes','2026-12-18'],['Inbound','Inbound, truck to bin','2026-12-21'],['Orders','Warehouse tasks vs. orders','2026-12-23'],['Waves','Outbound and waves','2026-12-28'],['Picking','Which pallet gets picked','2026-12-30'],['Packing','Packing and goods issue','2027-01-04'],['Inventory','Stock types and inventory','2027-01-06'],['Monitor','Warehouse monitor and RF','2027-01-08'],['Joule','Joule agent prototype','2027-01-11']];
+demos.forEach(([k,t,d],i)=>items.push({id:'D-'+String(i+1).padStart(2,'0'),type:'Demo',title:t,org:'SAP EWM process demo',tags:['EWM',k],from:'Simulation',to:'Recording',status:'Planned',date:d,stages:['Build','Record','Post','Live'],at:0,sum:`A clickable simulation of ${t.toLowerCase()}, with a recording of the same steps in the system. Goes live after its LinkedIn post.`,link:['ewm.html#demo-'+(i+1),'See on the demo page']}));
+const SP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor"/></svg>';
+const AI={
+ EWM:['Joule','Every demo gets an “Ask Joule” panel: why EWM chose this bin, task or wave, in plain words.'],
+ LX:['Joule','A Joule-style copilot that tenders, releases waves and fixes stock shortages, and refuses to guess customs data.'],
+ AI:['Claude','Re-imagined with Claude: answers only from verified product data and hands over to a person when unsure.'],
+ BS:['Claude','Revisited with Claude: an assistant that turns restaurant feedback and bug reports into prioritised backlog items with acceptance criteria.'],
+ SAP:['Joule','Revisited with Joule: an agent that triages incoming SD/MM tickets, finds similar solved ones and drafts the weekly status report.'],
+ 'CS-01':['Joule','Describe the layout in plain words and the agent drafts the bin master data for review.'],
+ 'CS-02':['Joule','The agent flags deliveries at risk of breaking the cold chain before cut-off and says what is missing.'],
+ 'CS-03':['Joule','Ask which bins to count this week; the agent ranks them by risk and value, one line of reasoning each.'],
+ 'CS-04':['Joule','The agent proposes tomorrow’s wave release times and grouping; a supervisor accepts or changes them.'],
+ 'CS-05':['Joule + Claude','Claude reads the article list and sizes the racks; a Joule agent maps each product to a storage type in EWM.'],
+ 'CS-06':['Claude','Claude turns workshop notes into structured requirements and flags gaps against standard EWM.']
+};
+const DJ=['Ask Joule which storage type a product belongs in, and why.','Ask Joule why this product cannot be put away by strategy.','Ask Joule why the pallet landed in this bin, step by step.','Joule spots an inbound delivery that never reached EWM and names the missing setting.','Joule suggests a warehouse order limit that cuts walking distance.','Joule warns when a wave is still unreleased close to truck cut-off.','Ask Joule which pallet will be picked next, and why.','Joule flags a missing packaging specification before packing starts.','Joule lists stock stuck in quality inspection and what releases it.','Ask the warehouse monitor in plain words: “what is late today?”','The agent itself: stuck outbound tasks found and explained before cut-off.'];
+items.forEach(x=>{if(AI[x.id])x.ai=AI[x.id];else if(x.type==='Demo')x.ai=['Joule',DJ[+x.id.slice(2)-1]];x.tags=x.tags.filter(t=>t!=='Joule')});
+const aib=x=>x.ai?`<span class="aib">${SP}${esc(x.ai[0])}</span>`:'';
+const cls={Live:'s-live',Completed:'s-done','In progress':'s-prog',Planned:'s-plan'};
+const pill=s=>`<span class="pill ${cls[s]}">${esc(s)}</span>`;
+const fmt=d=>{const [y,m,dd]=d.split('-');const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].at(+m-1);return dd?`${+dd} ${M} ${y}`:`${M} ${y}`};
+const mini=s=>{const c=s==='Live'?'#2f7480':s==='Completed'?'#6b7079':s==='In progress'?'#2f6fe4':'#e8562a';return `<svg viewBox="0 0 92 46" aria-hidden="true"><rect x="2" y="6" width="60" height="28" rx="3" fill="${c}"/>${[12,22,32,42,52].map(x=>`<rect x="${x}" y="10" width="2" height="20" fill="rgba(0,0,0,.18)"/>`).join('')}<path d="M62 14h14l10 10v10H62z" fill="#2c2f35"/><rect x="66" y="17" width="9" height="7" rx="1" fill="#9fd0d8"/><circle cx="16" cy="38" r="5" fill="#2c2f35"/><circle cx="74" cy="38" r="5" fill="#2c2f35"/></svg>`};
+
+let type='All',stat='All',q='',sort=['date',-1],selId='EWM';
+const types=['All','Project','Case study','Demo'],stats=['All','Live','In progress','Completed','Planned'];
+const sel=()=>items.find(x=>x.id===selId)||items[0];
+const list=()=>items.filter(x=>(type==='All'||x.type===type)&&(stat==='All'||x.status===stat)&&(!q||(x.id+' '+x.title+' '+x.org+' '+x.tags.join(' ')+' '+x.status+' '+x.type+' '+(x.ai?x.ai.join(' '):'')).toLowerCase().includes(q)));
+const drawStats=()=>{document.getElementById('stats').innerHTML=types.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===type}">${t==='All'?'All work':t==='Case study'?'Case studies':t+'s'}<b>${t==='All'?items.length:items.filter(x=>x.type===t).length}</b></button>`).join('');
+ document.getElementById('sf').innerHTML=stats.map(s=>`<button type="button" data-st="${s}" aria-pressed="${s===stat}">${s}</button>`).join('')};
+const drawShips=()=>{const L=list().filter(x=>x.type!=='Demo'||type==='Demo');document.getElementById('cnt').textContent=`${L.length} shown`;
+ document.getElementById('ships').innerHTML=L.length?L.map(x=>`<button type="button" class="ship" data-id="${esc(x.id)}" aria-pressed="${x.id===selId}"><span><span class="id">#${esc(x.id)}</span> · ${pill(x.status)} ${aib(x)}</span>${mini(x.status)}<span class="t">${esc(x.title)}</span><span class="row">${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span><span class="ft"><b>${esc(x.from)}</b> → <b>${esc(x.to)}</b></span></button>`).join(''):'<p class="empty">Nothing matches this filter.</p>'};
+const drawMap=()=>{const x=sel(),n=x.stages.length,svg=document.getElementById('mapsvg');document.getElementById('rtname').textContent='#'+x.id;
+ const W=Math.max(300,svg.clientWidth||600),H=Math.max(300,svg.clientHeight||480);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';for(let i=0;i<=W/100+1;i++)g+=`<path class="st" d="M${-30+i*105} -10 L${30+i*95} ${H+10}"/>`;for(let i=0;i<=H/80;i++)g+=`<path class="st2" d="M-10 ${30+i*80} L${W+10} ${10+i*84}"/>`;
+ const top=Math.min(H*.42,210),pts=x.stages.map((s,i)=>[50+i*((W-100)/(n-1)),50+(i%2?top*.45:0)+(Math.sin(i*1.3)+1)*top*.18]);
+ const d='M'+pts.map(p=>p.join(' ')).join(' L');
+ const k=Math.max(0,x.at);const dd='M'+pts.slice(0,k+1).map(p=>p.join(' ')).join(' L');
+ g+=`<path class="rtg" d="${d}"/><path class="rt" id="rtp" d="${dd}"/>`;
+ pts.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===k?9:6}" fill="${i<=k?'#2f6fe4':'var(--card)'}" stroke="#2f6fe4" stroke-width="3"/>${i===k?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="#2f6fe4" stroke-width="2" opacity=".5"><animate attributeName="r" values="9;22;9" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0;.5" dur="2s" repeatCount="indefinite"/></circle>`:''}<text class="lbl" x="${p[0]}" y="${p[1]-16}" text-anchor="middle">${esc(x.stages[i])}</text>`});
+ svg.innerHTML=g;
+ const rp=document.getElementById('rtp');if(rp&&!reduce){const l=rp.getTotalLength();rp.style.strokeDasharray=l;rp.style.strokeDashoffset=l;rp.getBoundingClientRect();rp.style.transition='stroke-dashoffset 1s ease';rp.style.strokeDashoffset=0}
+ const pct=n>1?k/(n-1)*100:0;
+ document.getElementById('pop').outerHTML=`<div class="pop" id="pop"><div class="h"><h3>${esc(x.title)}</h3>${pill(x.status)}</div><div class="g"><div><span>ID</span><b class="id">#${esc(x.id)}</b></div><div><span>Type</span><b>${esc(x.type)}</b></div><div><span>For</span><b>${esc(x.org)}</b></div><div><span>Date</span><b>${esc(fmt(x.date))}</b></div></div><div class="prog"><i style="width:${pct}%"></i><em style="left:${pct}%"></em></div><div class="pend"><span>${esc(x.stages[0])}</span><span>${esc(x.stages.at(-1))}</span></div>${x.ai?`<div class="twist"><b>${SP} ${esc(x.ai[0])} twist</b>${esc(x.ai[1])}</div>`:''}<div class="more"><p>${esc(x.sum)}</p>${x.link?`<a class="lk" href="${esc(x.link[0])}">${esc(x.link[1])}</a>`:''}</div></div>`};
+const drawTable=()=>{const [k,dir]=sort;const L=list().sort((a,b)=>a[k]<b[k]?-dir:a[k]>b[k]?dir:0);
+ document.getElementById('tb').innerHTML=L.length?L.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===selId?'sel':''}" tabindex="0"><td class="id">#${esc(x.id)}</td><td><b>${esc(x.title)}</b><br><span style="color:var(--mute);font-size:13px">${esc(x.org)}</span></td><td>${esc(x.type)}</td><td>${x.tags.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</td><td style="white-space:nowrap">${esc(fmt(x.date))}</td><td>${aib(x)}</td><td>${pill(x.status)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Nothing matches “${esc(q)}”.</td></tr>`};
+const all=()=>{drawStats();drawShips();drawTable()};
+const select=id=>{selId=id;all();drawMap()};
+document.getElementById('stats').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){type=b.dataset.t;all()}});
+document.getElementById('sf').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stat=b.dataset.st;all()}});
+document.getElementById('ships').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)select(b.dataset.id)});
+const tb=document.getElementById('tb');
+tb.addEventListener('click',e=>{const r=e.target.closest('tr[data-id]');if(r){select(r.dataset.id);document.getElementById('map').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}});
+tb.addEventListener('keydown',e=>{const r=e.target.closest('tr[data-id]');if(r&&e.key==='Enter')select(r.dataset.id)});
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sort=[b.dataset.s,sort[0]===b.dataset.s?-sort[1]:1];drawTable()}});
+const qi=document.getElementById('q');qi.addEventListener('input',()=>{q=qi.value.trim().toLowerCase();all()});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==qi&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}});
+all();drawMap();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawMap,150)});
 }
 </script>
 </body>
