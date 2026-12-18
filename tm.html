@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAP TM scenarios – Sandhya Ravindran</title>
 <meta name="claude:search" content="A page of SAP Transportation Management (TM) certification scenario simulations, each titled by the business problem it solves, in a logistics-brand style: dark charcoal header with teal-to-orange light bars, and light cards below with the problem, what was resolved, and the first-attempt result.">
-<meta name="description" content="SAP TM (Transportation Management) certification practice: nine business scenarios worked end to end in a practice system, each resolved with standard configuration and 100% correct on first attempt.">
+<meta name="description" content="SAP TM (Transportation Management) certification practice: nine business scenarios worked end to end in a practice system, each resolved with standard configuration.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sandhya-ravindran.github.io/tm.html">
 <meta property="og:title" content="SAP TM scenarios – Sandhya Ravindran">
@@ -76,13 +76,13 @@ h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}h2{font-size:clamp(28px,3.6v
 <div class="bars" aria-hidden="true"></div>
 <div class="wrap">
 <div class="top">
-<div><p class="when">SAP TM (C_S4TM) certification practice, 2026</p><h1>Nine business problems, solved in SAP TM.</h1></div>
+<div><p class="when">Preparing for SAP TM (C_S4TM) certification, 2026</p><h1>Nine business problems, worked through in SAP TM.</h1></div>
 <div>
 <p class="lead">Each scenario below is a real SAP TM business problem, worked end to end in a practice system from a cold start with no prior TM knowledge: transportation network design, freight unit building, planning, carrier selection and settlement.</p>
 <div class="acts"><a class="key p" href="#scenarios">See the scenarios</a><a class="key" href="index.html#tracker">Back to the tracker</a></div>
 </div>
 </div>
-<div class="facts"><span><b>System</b>SAP S/4HANA Transportation Management</span><span><b>Scenarios</b>9 of 9 completed</span><span><b>First-attempt accuracy</b>100%</span></div>
+<div class="facts"><span><b>System</b>SAP S/4HANA Transportation Management</span><span><b>Scenarios</b>9 completed so far</span><span><b>Status</b>Preparing for certification</span></div>
 </div>
 </header>
 
@@ -132,17 +132,17 @@ h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}h2{font-size:clamp(28px,3.6v
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const scn=[
- {k:'Foundation · scenario 1',t:'Why New Stores Sat Unplanned: Closing Freight Network Gaps',org:'Fictional freight network client',p:'A newly onboarded cluster of locations kept building freight units that silently never planned — no error shown.',r:'The optimizer wasn\u2019t at fault: lanes and zone assignments were missing from the network. Fixed through standard configuration, not manual freight orders.',res:'10 of 10 correct, first attempt'},
- {k:'Foundation · scenario 2',t:'Piloting a New Region Without Breaking the Existing Network',org:'Fictional regional distributor',p:'A regional pilot rollout needed the transportation network extended without disturbing lanes already live in production.',r:'Scoped the new region\u2019s locations, zones and lanes so the pilot and the live network could coexist cleanly.',res:'10 of 10 correct, first attempt'},
- {k:'Foundation · scenario 3',t:'Validating a Distribution Pilot Before Full Rollout',org:'Fictional distribution client',p:'A distribution pilot\u2019s network, freight unit building and planning had to be proven correct before sign-off for a full regional rollout.',r:'Walked the pilot end to end and confirmed each stage matched what the full rollout would need.',res:'12 of 12 correct, first attempt'},
- {k:'Foundation · scenario 4',t:'Getting Fragile Tableware Out the Door Without Damage Claims',org:'Fictional tableware manufacturer',p:'An outbound rollout for fragile tableware was generating damage claims because freight unit building ignored packing and handling constraints.',r:'Tuned freight unit building rules to the product\u2019s actual packing and handling needs.',res:'10 of 10 correct, first attempt'},
- {k:'Foundation · scenario 5',t:'Designing a Consumer-Goods Network From a Blank Slate',org:'Fictional consumer-goods distributor',p:'A consumer-goods distributor had no transportation network at all and needed one ready to support daily planning from day one.',r:'Built the network from scratch: locations, zones and lanes, structured for immediate planning use.',res:'10 of 10 correct, first attempt'},
- {k:'Foundation · scenario 6',t:'Validating a Building-Supplies Network Before Go-Live',org:'Fictional building-supplies distributor',p:'A building-supplies network was built but unverified, risking gaps that would surface as unplanned freight once live.',r:'Checked the network, freight unit building and planning end to end before go-live sign-off.',res:'10 of 10 correct, first attempt'},
- {k:'Foundation · scenario 7',t:'Keeping a Dairy Cold Chain Intact Through a Network Redesign',org:'Fictional dairy exporter',p:'A dairy cold-chain network needed new lanes added without losing the temperature and handling constraints that keep product compliant.',r:'Redesigned the network while preserving every cold-chain constraint already in place.',res:'10 of 10 correct, first attempt'},
- {k:'Core · scenario 8',t:'Coordinating Port Pre-Carriage for a Tyre Dealer\u2019s Imports',org:'Fictional tyre dealer',p:'A tyre dealer\u2019s port pre-carriage was planned by hand, and carrier selection only looked at lowest cost, ignoring contracted allocation shares.',r:'Configured carrier selection to honour both cost ranking and contractual allocation shares together.',res:'15 of 15 correct, first attempt'},
- {k:'Foundation · scenario 9',t:'Fixing Silent Unplanned Freight Units in a Grocery Retail Rollout',org:'Fictional grocery retail chain',p:'A grocery retailer\u2019s newly onboarded store cluster kept showing up in the cockpit but never got planned — no error, no warning.',r:'Completed the transportation network (lanes and zones) through standard configuration instead of hand-building freight orders as a workaround.',res:'10 of 10 correct, first attempt'}
+ {k:'Foundation · scenario 1',t:'Why New Stores Sat Unplanned: Closing Freight Network Gaps',org:'Fictional freight network client',p:'A newly onboarded cluster of locations kept building freight units that silently never planned — no error shown.',r:'The optimizer wasn\u2019t at fault: lanes and zone assignments were missing from the network. Fixed through standard configuration, not manual freight orders.'},
+ {k:'Foundation · scenario 2',t:'Piloting a New Region Without Breaking the Existing Network',org:'Fictional regional distributor',p:'A regional pilot rollout needed the transportation network extended without disturbing lanes already live in production.',r:'Scoped the new region\u2019s locations, zones and lanes so the pilot and the live network could coexist cleanly.'},
+ {k:'Foundation · scenario 3',t:'Validating a Distribution Pilot Before Full Rollout',org:'Fictional distribution client',p:'A distribution pilot\u2019s network, freight unit building and planning had to be proven correct before sign-off for a full regional rollout.',r:'Walked the pilot end to end and confirmed each stage matched what the full rollout would need.'},
+ {k:'Foundation · scenario 4',t:'Getting Fragile Tableware Out the Door Without Damage Claims',org:'Fictional tableware manufacturer',p:'An outbound rollout for fragile tableware was generating damage claims because freight unit building ignored packing and handling constraints.',r:'Tuned freight unit building rules to the product\u2019s actual packing and handling needs.'},
+ {k:'Foundation · scenario 5',t:'Designing a Consumer-Goods Network From a Blank Slate',org:'Fictional consumer-goods distributor',p:'A consumer-goods distributor had no transportation network at all and needed one ready to support daily planning from day one.',r:'Built the network from scratch: locations, zones and lanes, structured for immediate planning use.'},
+ {k:'Foundation · scenario 6',t:'Validating a Building-Supplies Network Before Go-Live',org:'Fictional building-supplies distributor',p:'A building-supplies network was built but unverified, risking gaps that would surface as unplanned freight once live.',r:'Checked the network, freight unit building and planning end to end before go-live sign-off.'},
+ {k:'Foundation · scenario 7',t:'Keeping a Dairy Cold Chain Intact Through a Network Redesign',org:'Fictional dairy exporter',p:'A dairy cold-chain network needed new lanes added without losing the temperature and handling constraints that keep product compliant.',r:'Redesigned the network while preserving every cold-chain constraint already in place.'},
+ {k:'Core · scenario 8',t:'Coordinating Port Pre-Carriage for a Tyre Dealer\u2019s Imports',org:'Fictional tyre dealer',p:'A tyre dealer\u2019s port pre-carriage was planned by hand, and carrier selection only looked at lowest cost, ignoring contracted allocation shares.',r:'Configured carrier selection to honour both cost ranking and contractual allocation shares together.'},
+ {k:'Foundation · scenario 9',t:'Fixing Silent Unplanned Freight Units in a Grocery Retail Rollout',org:'Fictional grocery retail chain',p:'A grocery retailer\u2019s newly onboarded store cluster kept showing up in the cockpit but never got planned — no error, no warning.',r:'Completed the transportation network (lanes and zones) through standard configuration instead of hand-building freight orders as a workaround.'}
 ];
-document.getElementById('dm').innerHTML=scn.map((d,i)=>`<article class="dc cut" id="tm-${i+1}"><span class="k">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="org">${esc(d.org)}</span><p><b>Problem:</b> ${esc(d.p)}</p><p><b>Resolved:</b> ${esc(d.r)}</p><span class="st">${esc(d.res)}</span></article>`).join('');
+document.getElementById('dm').innerHTML=scn.map((d,i)=>`<article class="dc cut" id="tm-${i+1}"><span class="k">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="org">${esc(d.org)}</span><p><b>Problem:</b> ${esc(d.p)}</p><p><b>Resolved:</b> ${esc(d.r)}</p></article>`).join('');
 }
 </script>
 </body>
