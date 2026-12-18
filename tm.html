@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP TM scenarios – Sandhya Ravindran</title>
+<meta name="claude:search" content="A page of SAP Transportation Management (TM) certification scenario simulations, each titled by the business problem it solves, in a logistics-brand style: dark charcoal header with teal-to-orange light bars, and light cards below with the problem, what was resolved, and the first-attempt result.">
+<meta name="description" content="SAP TM (Transportation Management) certification practice: nine business scenarios worked end to end in a practice system, each resolved with standard configuration and 100% correct on first attempt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandhya-ravindran.github.io/tm.html">
+<meta property="og:title" content="SAP TM scenarios – Sandhya Ravindran">
+<meta property="og:description" content="Nine SAP TM scenario simulations, titled by the business problem each one solves, all resolved with standard configuration.">
+<meta property="og:image" content="https://sandhya-ravindran.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--char:#17181b;--char2:#212328;--char3:#2c2f35;--on:#eef0f3;--on2:#a6abb4;--teal:#2f7480;--teal2:#7fb7c0;--peach:#f3a27b;--orange:#e8562a;--blue:#2f6fe4;
+--bg:light-dark(#eceef4,#101114);--card:light-dark(#ffffff,#1b1d21);--ink:light-dark(#14161a,#eef0f3);--ink2:light-dark(#4b5059,#b6bbc4);--mute:light-dark(#7a808a,#8b919b);--line:light-dark(#e3e5ec,#2b2e34);--chip:light-dark(#f2f3f7,#24272c);
+--grad:linear-gradient(90deg,#1e3d45 0%,#2f7480 22%,#c9a08a 55%,#f3a27b 72%,#e8562a 100%);
+--fd:Manrope,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--fd);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--orange);color:#fff}.btn.g{border-color:#4a4e56;color:var(--on)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.id{font:500 12.5px var(--fm)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+:root{--paper:var(--bg);--paper-2:light-dark(#e4e7ef,#16181c);--paper-3:light-dark(#dfe2ea,#24272c);--rule:var(--line);--rule-2:light-dark(#cfd3dc,#3a3d44);--muted:var(--mute);--acc:var(--orange);--wash:light-dark(#fdeee6,#3a2219);--f-d:var(--fd);--f-m:var(--fm)}
+.band{padding:clamp(40px,5vw,80px) 0}.band>.wrap{padding-inline:max(4vw,16px)}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}h3{font-weight:700}
+.key{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--fd);text-decoration:none}
+.key.p{background:var(--orange);border-color:var(--orange);color:#fff}
+.cut{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.eh{background:var(--char);color:var(--on);position:relative;overflow:hidden}
+.eh .wrap{position:relative;z-index:2}
+.eh h1{color:#fff}.eh .lead,.eh .facts{color:#c9cdd4}.eh .when,.eh .facts b{color:var(--peach)}
+.eh .facts{border-top-color:#2c2f35}
+.eh .key:not(.p){background:transparent;color:var(--on);border-color:#4a4e56}
+.eh .bars{position:absolute;inset:0 -40px 0 0;background:var(--grad);opacity:.35;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 26px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 26px)}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(23,24,27,.86);backdrop-filter:blur(10px);color:var(--on);border-bottom:1px solid #2a2c31}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--fd);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--on2);font:500 15px var(--fd);padding:8px 0}.nav nav a:hover{color:#fff}
+.nav nav a.btn{color:#fff;padding:0 16px;min-height:40px}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+</style>
+<header class="nav"><div class="wrap">
+<div class="lft"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2f7480"/><stop offset="1" stop-color="#e8562a"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)"/><path d="M10 20V12h5a3 3 0 010 6h-5M15 18l5 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sandhya Ravindran</a></div>
+<nav aria-label="Sections"><a href="index.html#route">Route</a><a href="index.html#tracker">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a class="btn o" href="index.html#contact">Contact me</a></nav>
+</div></header>
+
+<style>
+.eh .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+@media(max-width:860px){.eh .top{grid-template-columns:minmax(0,1fr)}}
+.eh .lead{font-size:18px;margin:0;max-width:46ch}
+.when{font:500 14px var(--f-d);color:var(--muted);margin:0 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px}
+.facts b{font:500 14px var(--f-d);color:var(--muted);margin-right:6px}
+</style>
+<header class="band eh" id="top">
+<div class="bars" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top">
+<div><p class="when">SAP TM (C_S4TM) certification practice, 2026</p><h1>Nine business problems, solved in SAP TM.</h1></div>
+<div>
+<p class="lead">Each scenario below is a real SAP TM business problem, worked end to end in a practice system from a cold start with no prior TM knowledge: transportation network design, freight unit building, planning, carrier selection and settlement.</p>
+<div class="acts"><a class="key p" href="#scenarios">See the scenarios</a><a class="key" href="index.html#tracker">Back to the tracker</a></div>
+</div>
+</div>
+<div class="facts"><span><b>System</b>SAP S/4HANA Transportation Management</span><span><b>Scenarios</b>9 of 9 completed</span><span><b>First-attempt accuracy</b>100%</span></div>
+</div>
+</header>
+
+<style>
+.dm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:24px}
+.dc{padding:18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:80px}
+.dc .k{font:500 13px var(--f-d);color:var(--muted)}
+.dc h3{font-size:19px;font-weight:600}
+.dc p{margin:0;font-size:15px}
+.dc .org{font:500 13px var(--f-d);color:var(--muted)}
+.dc .st{font:400 13px var(--f-m);color:var(--acc);margin-top:auto;padding-top:8px;border-top:1px solid var(--rule)}
+</style>
+<section class="band" id="scenarios" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+<h2>Scenarios</h2>
+<p class="sub" style="margin:10px 0 0;max-width:60ch;color:var(--ink2)">Companies and names are fictional, built for certification prep. Every scenario was resolved with standard SAP configuration — no custom code.</p>
+<div class="dm" id="dm"></div>
+</div>
+</section>
+
+<style>
+.ct{background:var(--char);color:var(--on);position:relative;overflow:hidden;padding:clamp(56px,7vw,110px) 0}
+.ct .bars{opacity:.35}
+.ct .wrap{position:relative;z-index:1}
+.ct h2{font-size:clamp(38px,6vw,72px);font-weight:800;color:#fff}
+.ct p{color:#c9cdd4;max-width:56ch;font-size:18px;margin:16px 0 0}
+.ct .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ct .mono{font:500 15px var(--fm);color:var(--peach);align-self:center}
+.me{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me figure{margin:0;padding:4px;border-radius:28px;background:var(--grad)}
+.me img{display:block;width:100%;height:auto;border-radius:24px;filter:saturate(.95)}
+@media(max-width:700px){.me{grid-template-columns:minmax(0,1fr)}.me figure{max-width:220px}}
+.foot{color:#80858e;font-size:13px;margin-top:48px;border-top:1px solid #2c2f35;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<footer class="ct" id="contact">
+<div class="bars" aria-hidden="true"></div>
+<div class="wrap">
+<div class="me"><figure><img src="photo.jpg" alt="Sandhya Ravindran" width="445" height="530"></figure><div>
+<h2>Let’s move something.</h2>
+<p>Open to SAP TM, SAP EWM and SAP project/delivery roles in Germany, including junior and implementation support positions. Based in Bochum, open to relocation and travel. Available immediately.</p>
+<div class="row"><a class="btn o" href="https://www.linkedin.com/in/sandhya-ravindran">Message me on LinkedIn</a><span class="mono">sandhya.a.ravindran@gmail.com</span></div>
+</div></div>
+<div class="foot"><span>Sandhya Ravindran · Bochum, Germany</span><span>Work permit valid for Germany</span></div>
+</div>
+</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const scn=[
+ {k:'Foundation · scenario 1',t:'Why New Stores Sat Unplanned: Closing Freight Network Gaps',org:'Fictional freight network client',p:'A newly onboarded cluster of locations kept building freight units that silently never planned — no error shown.',r:'The optimizer wasn\u2019t at fault: lanes and zone assignments were missing from the network. Fixed through standard configuration, not manual freight orders.',res:'10 of 10 correct, first attempt'},
+ {k:'Foundation · scenario 2',t:'Piloting a New Region Without Breaking the Existing Network',org:'Fictional regional distributor',p:'A regional pilot rollout needed the transportation network extended without disturbing lanes already live in production.',r:'Scoped the new region\u2019s locations, zones and lanes so the pilot and the live network could coexist cleanly.',res:'10 of 10 correct, first attempt'},
+ {k:'Foundation · scenario 3',t:'Validating a Distribution Pilot Before Full Rollout',org:'Fictional distribution client',p:'A distribution pilot\u2019s network, freight unit building and planning had to be proven correct before sign-off for a full regional rollout.',r:'Walked the pilot end to end and confirmed each stage matched what the full rollout would need.',res:'12 of 12 correct, first attempt'},
+ {k:'Foundation · scenario 4',t:'Getting Fragile Tableware Out the Door Without Damage Claims',org:'Fictional tableware manufacturer',p:'An outbound rollout for fragile tableware was generating damage claims because freight unit building ignored packing and handling constraints.',r:'Tuned freight unit building rules to the product\u2019s actual packing and handling needs.',res:'10 of 10 correct, first attempt'},
+ {k:'Foundation · scenario 5',t:'Designing a Consumer-Goods Network From a Blank Slate',org:'Fictional consumer-goods distributor',p:'A consumer-goods distributor had no transportation network at all and needed one ready to support daily planning from day one.',r:'Built the network from scratch: locations, zones and lanes, structured for immediate planning use.',res:'10 of 10 correct, first attempt'},
+ {k:'Foundation · scenario 6',t:'Validating a Building-Supplies Network Before Go-Live',org:'Fictional building-supplies distributor',p:'A building-supplies network was built but unverified, risking gaps that would surface as unplanned freight once live.',r:'Checked the network, freight unit building and planning end to end before go-live sign-off.',res:'10 of 10 correct, first attempt'},
+ {k:'Foundation · scenario 7',t:'Keeping a Dairy Cold Chain Intact Through a Network Redesign',org:'Fictional dairy exporter',p:'A dairy cold-chain network needed new lanes added without losing the temperature and handling constraints that keep product compliant.',r:'Redesigned the network while preserving every cold-chain constraint already in place.',res:'10 of 10 correct, first attempt'},
+ {k:'Core · scenario 8',t:'Coordinating Port Pre-Carriage for a Tyre Dealer\u2019s Imports',org:'Fictional tyre dealer',p:'A tyre dealer\u2019s port pre-carriage was planned by hand, and carrier selection only looked at lowest cost, ignoring contracted allocation shares.',r:'Configured carrier selection to honour both cost ranking and contractual allocation shares together.',res:'15 of 15 correct, first attempt'},
+ {k:'Foundation · scenario 9',t:'Fixing Silent Unplanned Freight Units in a Grocery Retail Rollout',org:'Fictional grocery retail chain',p:'A grocery retailer\u2019s newly onboarded store cluster kept showing up in the cockpit but never got planned — no error, no warning.',r:'Completed the transportation network (lanes and zones) through standard configuration instead of hand-building freight orders as a workaround.',res:'10 of 10 correct, first attempt'}
+];
+document.getElementById('dm').innerHTML=scn.map((d,i)=>`<article class="dc cut" id="tm-${i+1}"><span class="k">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="org">${esc(d.org)}</span><p><b>Problem:</b> ${esc(d.p)}</p><p><b>Resolved:</b> ${esc(d.r)}</p><span class="st">${esc(d.res)}</span></article>`).join('');
+}
+</script>
+</body>
+</html>
